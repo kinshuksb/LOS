@@ -1,55 +1,362 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deadstop</title>
+    <title>LinguaOS</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="background-grid"></div>
-
-<div class="container">
-
-    <h1>DEADSTOP</h1>
-
-    <div class="system-status">
-        SYSTEM STATUS: <span id="status">READY</span>
+    <div id="boot">
+        <img src="LinguaOS-logo.png" id="logo">
+        <div class="spinner"></div>
     </div>
 
-    <div id="gameArea">
-        <h2 id="message">PRESS SPACE TO START</h2>
+   <div id="desktop">
+
+<div id="desktopIcons">
+
+    <div class="desktopIcon"
+     onclick="openBrowser()">
+        🌐
+        <span data-i18n="browser">Browser</span>
     </div>
 
-    <div class="stats">
+    <div class="desktopIcon"
+     onclick="openPaint()">
+        🎨
+        <span data-i18n="paint">Paint</span>
+    </div>
 
-        <div class="card">
-            <h3>Reaction Time</h3>
-            <p id="result">--</p>
+    <div class="desktopIcon"
+     onclick="openYT()">
+        <img src="youtube-logo.png" class="appLogo" alt="">
+        <span data-i18n="youtube">YouTube</span>
+    </div>
+
+    <div class="desktopIcon"
+     onclick="openNotes()">
+        📝
+        <span data-i18n="notes">Notes</span>
+    </div>
+
+   <div class="desktopIcon"
+     onclick="openSettings()">
+
+    ⚙️
+
+    <span data-i18n="settings">Settings</span>
+  </div>
+
+    <div class="desktopIcon"
+     onclick="openDeadstop()">
+        🎮
+        <span data-i18n="deadstop">Deadstop</span>
+    </div>
+
+</div>
+
+<div id="settingsWindow">
+
+    <div class="settingsHeader">
+
+        <h2>⚙️ <span data-i18n="settings">Settings</span></h2>
+
+        <button class="closeBtn"
+                onclick="closeSettings()">
+            ✕
+        </button>
+
+    </div>
+
+    <button class="settingBtn"
+        onclick="openWallpaper()">
+       🖼 <span data-i18n="wallpaper">Wallpaper</span>
+   </button>
+
+    <button class="settingBtn"
+        onclick="openLanguage()">
+       🌍 <span data-i18n="language">Language</span>
+   </button>
+
+    <button class="settingBtn"
+        onclick="openDeveloper()">
+        👨‍💻 <span data-i18n="developer">Developer</span>
+</button>
+
+</div>
+
+
+</div>
+
+   <div id="taskbar">
+
+    <div class="left"></div>
+
+    <div class="apps">
+
+        <img src="Yt Channel Logo.png"
+       class="taskIcon"
+       onclick="toggleProfile()">
+
+
+        <button onclick="openYT()"><img src="youtube-logo.png" class="appLogo" alt="YouTube"></button>
+        <button onclick="openPaint()">🎨</button>
+        <button onclick="openNotes()">📝</button>
+        <button onclick="openBrowser()">🌐</button>
+
+    </div>
+
+    <div id="clock"></div>
+
+</div>  
+
+<div id="profileCard">
+
+    <img src="Yt Channel Logo.png" class="avatar">
+
+    <h3>User</h3>
+
+    <p>#User-#$@2</p>
+
+    <small data-i18n="guest">Guest Account</small>
+
+</div> 
+
+<div id="developerWindow">
+
+    <div class="settingsHeader">
+
+        <h2>👨‍💻 <span data-i18n="developer">Developer</span></h2>
+
+        <button class="closeBtn"
+                onclick="closeDeveloper()">
+            ✕
+        </button>
+
+    </div>
+
+    <p>⚡ LinguaOS ⚡</p>
+
+    <p data-i18n="createdBy">Created By:</p>
+    <p>@VatsVerse<br>
+       @Kinshuk</p>
+
+    <p data-i18n="thanks">Special Thanks:</p>
+    <p>@Copilot<br>
+       @Aarav(Game)<br>
+       @Aryansh(Game)
+       
+    </p>
+
+    <p data-i18n="version">Version: 1.0</p>
+
+    <p data-i18n="build">Build: Stable</p>
+
+    <p data-i18n="apps">Apps Installed:</p>
+
+    <p>🌐 <span data-i18n="browser">Browser</span> ✅</p>
+    <p>▶️ <span data-i18n="youtube">YouTube</span> ✅</p>
+    <p>🎨 <span data-i18n="paint">Paint</span> ✅</p>
+    <p>📝 <span data-i18n="notes">Notes</span> ✅</p>
+    <p>🎮 <span data-i18n="deadstop">Deadstop</span> ✅</p>
+
+</div>
+
+<div id="wallpaperWindow">
+
+    <div class="settingsHeader">
+
+        <h2>🖼 <span data-i18n="wallpaper">Wallpaper</span></h2>
+
+        <button class="closeBtn"
+                onclick="closeWallpaper()">
+            ✕
+        </button>
+
+    </div>
+
+    <button class="settingBtn"
+            onclick="setWallpaper('wallpaper1.jpg')">
+        <span data-i18n="Nature">Wallpaper1</span>
+    </button>
+
+    <button class="settingBtn"
+            onclick="setWallpaper('wallpaper2.jpg')">
+        <span data-i18n="Cyber City">Wallpaper 2</span>
+    </button>
+
+    <button class="settingBtn"
+            onclick="setWallpaper('wallpaper3.jpg')">
+        <span data-i18n="Anime">Wallpaper 3</span>
+    </button>
+
+</div>
+
+<div id="paintWindow">
+
+   <div class="paintHeader">
+
+    <h2>🎨 Paint</h2>
+
+    <button class="closeBtn"
+            onclick="closePaint()">
+        ✕
+    </button>
+
+</div>
+
+
+    <div class="paintBody">
+
+        <div class="paintSide">
+
+            <div>
+                <p class="panelTitle">Pens</p>
+                <div class="toolGrid">
+                    <button class="toolBtn active" data-tool="pen" onclick="setPaintTool('pen')" title="Pen"><span class="ico">✒️</span>Pen</button>
+                    <button class="toolBtn" data-tool="pencil" onclick="setPaintTool('pencil')" title="Pencil"><span class="ico">✏️</span>Pencil</button>
+                    <button class="toolBtn" data-tool="marker" onclick="setPaintTool('marker')" title="Marker"><span class="ico">🖊</span>Marker</button>
+                    <button class="toolBtn" data-tool="highlighter" onclick="setPaintTool('highlighter')" title="Highlighter"><span class="ico">🖍</span>Highlight</button>
+                    <button class="toolBtn" data-tool="brush" onclick="setPaintTool('brush')" title="Soft brush"><span class="ico">🖌</span>Brush</button>
+                    <button class="toolBtn" data-tool="spray" onclick="setPaintTool('spray')" title="Spray paint"><span class="ico">💨</span>Spray</button>
+                    <button class="toolBtn" data-tool="dotted" onclick="setPaintTool('dotted')" title="Dotted line"><span class="ico">⚫</span>Dotted</button>
+                    <button class="toolBtn" data-tool="rainbow" onclick="setPaintTool('rainbow')" title="Rainbow pen"><span class="ico">🌈</span>Rainbow</button>
+                </div>
+            </div>
+
+            <div>
+                <p class="panelTitle">Erasers</p>
+                <div class="toolGrid">
+                    <button class="toolBtn" data-tool="eraser" onclick="setPaintTool('eraser')" title="Round eraser"><span class="ico">🧽</span>Round</button>
+                    <button class="toolBtn" data-tool="squareEraser" onclick="setPaintTool('squareEraser')" title="Square eraser"><span class="ico">⬜</span>Square</button>
+                </div>
+            </div>
+
         </div>
 
-        <div class="card">
-            <h3>Rank</h3>
-            <p id="rank">--</p>
+        <div class="paintArea" id="paintArea">
+            <canvas id="paintCanvas"
+                    width="500"
+                    height="300">
+            </canvas>
         </div>
 
-        <div class="card comment-card">
-            <h3>AI Analysis</h3>
-            <p id="comment">
-                Awaiting neural scan...
-            </p>
-        </div>
+        <div class="paintSide right">
 
-        <div class="card">
-            <h3>Best Score</h3>
-            <p id="best">--</p>
+            <div>
+                <p class="panelTitle">Colors</p>
+                <div id="paintSwatches" class="swatchGrid"></div>
+                <label class="customColor">
+                    <span>Custom</span>
+                    <input type="color" id="paintColor" value="#000000" title="Pick any color">
+                </label>
+            </div>
+
+            <div>
+                <p class="panelTitle">Size</p>
+                <div class="sizeBox"><div id="sizePreview"></div></div>
+                <div class="sizeRow">
+                    <input type="range" id="paintSize" min="1" max="100" value="2">
+                    <span><b id="paintSizeVal">2</b>px</span>
+                </div>
+            </div>
+
+            <div>
+                <p class="panelTitle">Actions</p>
+                <div class="actionGrid">
+                    <button class="actionBtn" onclick="paintUndo()" title="Undo (Ctrl+Z)">↶ Undo</button>
+                    <button class="actionBtn" onclick="paintRedo()" title="Redo (Ctrl+Y)">↷ Redo</button>
+                    <button class="actionBtn" onclick="clearPaint()" title="Clear canvas">🗑 Clear</button>
+                    <button class="actionBtn" onclick="savePaint()" title="Save as PNG">💾 Save</button>
+                </div>
+            </div>
+
         </div>
 
     </div>
 
 </div>
 
-<script src="script.js"></script>
+<div id="deadstopWindow">
+
+    <div class="settingsHeader">
+
+        <h2>🎮 <span data-i18n="deadstop">Deadstop</span></h2>
+
+        <button class="closeBtn"
+                onclick="closeDeadstop()">
+            ✕
+        </button>
+
+    </div>
+
+    <iframe id="deadstopFrame" title="Deadstop"></iframe>
+
+</div>
+
+<div id="languageWindow">
+
+    <div class="settingsHeader">
+
+        <h2>🌍 <span data-i18n="language">Language</span></h2>
+
+        <button class="closeBtn"
+                onclick="closeLanguage()">
+            ✕
+        </button>
+
+    </div>
+
+    <p class="hint" data-i18n="chooseLang">Choose your language</p>
+
+    <div id="languageList"></div>
+
+</div>
+
+<div id="notesWindow">
+
+    <div class="settingsHeader">
+
+        <h2>📝 <span data-i18n="notes">Notes</span></h2>
+
+        <button class="closeBtn"
+                onclick="closeNotes()">
+            ✕
+        </button>
+
+    </div>
+
+    <textarea id="notesText"
+              data-i18n-placeholder="placeholder"></textarea>
+
+    <div class="notesBar">
+
+        <button id="micBtn"
+                class="settingBtn"
+                onclick="toggleVoice()"></button>
+
+        <button class="settingBtn"
+                onclick="clearNotes()"
+                data-i18n="clear">Clear</button>
+
+        <button class="settingBtn"
+                onclick="saveNotes()"
+                data-i18n="save">Save</button>
+
+    </div>
+
+    <small id="notesStatus"></small>
+
+</div>
+
+</div>
+    <script src="script.js"></script>
+
 </body>
+
 </html>
