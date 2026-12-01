@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deadstop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="background-grid"></div>
+
+<div class="container">
+
+    <h1>DEADSTOP</h1>
+
+    <div class="system-status">
+        SYSTEM STATUS: <span id="status">READY</span>
+    </div>
+
+    <div id="gameArea">
+        <h2 id="message">PRESS SPACE TO START</h2>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Reaction Time</h3>
+            <p id="result">--</p>
+        </div>
+
+        <div class="card">
+            <h3>Rank</h3>
+            <p id="rank">--</p>
+        </div>
+
+        <div class="card comment-card">
+            <h3>AI Analysis</h3>
+            <p id="comment">
+                Awaiting neural scan...
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Best Score</h3>
+            <p id="best">--</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

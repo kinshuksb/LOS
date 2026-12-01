@@ -330,18 +330,9 @@ applyLanguage();
 
 function toggleProfile(){
 
-    let card =
-    document.getElementById("profileCard");
+    document.getElementById("profileCard").style.display = "none";
 
-    if(card.style.display === "block"){
-
-        card.style.display = "none";
-
-    }else{
-
-        card.style.display = "block";
-
-    }
+    openProfile();
 
 }
 
@@ -1447,6 +1438,792 @@ createTabbedApp({
 APPS.browserWindow = { display: "flex", icon: "🌐", key: "browser", full: true };
 APPS.youtubeWindow = { display: "flex", icon: "▶️", key: "youtube", full: true };
 
+/* ===== Profile window (profile info + file explorer) ===== */
+
+(function(){
+
+    const win = document.createElement("div");
+
+    win.id = "profileWindow";
+    win.className = "profileApp";
+
+    win.innerHTML =
+        '<div class="settingsHeader">' +
+            '<h2>👤 <span data-i18n="Profile">Profile</span></h2>' +
+            '<button class="closeBtn">✕</button>' +
+        '</div>' +
+        '<div class="pfTabs">' +
+            '<button class="pfTab active" data-tab="info">👤 Profile</button>' +
+            '<button class="pfTab" data-tab="files">📁 Files</button>' +
+        '</div>' +
+        '<div class="pfBody">' +
+            '<div class="pfPane" id="pfInfo"></div>' +
+            '<div class="pfPane" id="pfFiles" style="display:none"></div>' +
+        '</div>';
+
+    win.querySelector(".closeBtn").onclick = () => closeApp("profileWindow");
+
+    document.getElementById("desktop").appendChild(win);
+
+    const info = win.querySelector("#pfInfo");
+    const files = win.querySelector("#pfFiles");
+
+    /* ---------- tabs ---------- */
+
+    function showTab(name){
+
+        win.querySelectorAll(".pfTab").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+
+        info.style.display = name === "info" ? "flex" : "none";
+        files.style.display = name === "files" ? "flex" : "none";
+
+        if (name === "info") renderInfo();
+        if (name === "files") profileFiles.render();
+    }
+
+    win.querySelectorAll(".pfTab").forEach(b => { b.onclick = () => showTab(b.dataset.tab); });
+
+    /* ---------- profile tab ---------- */
+
+    function renderInfo(){
+
+        const fsCount = countFiles(loadFs());
+
+        info.innerHTML =
+            '<div class="pfCard">' +
+                '<img src="Yt Channel Logo.png" class="pfAvatar" alt="">' +
+                '<div class="pfWho">' +
+                    '<h3>User</h3>' +
+                    '<p>#User-#$@2</p>' +
+                    '<small>' + tr("guest") + '</small>' +
+                '</div>' +
+            '</div>' +
+            '<div class="pfGrid">' +
+                '<div><b>' + LANGS[currentLang].name + '</b><span>Language</span></div>' +
+                '<div><b>LinguaOS 1.0</b><span>Version</span></div>' +
+                '<div><b>' + fsCount + '</b><span>Files saved</span></div>' +
+                '<div><b>5</b><span>Apps installed</span></div>' +
+            '</div>' +
+            '<div class="pfActions">' +
+                '<button class="pfBtn" id="pfGoFiles">📁 Open Files</button>' +
+                '<button class="pfBtn" id="pfGoSettings">⚙️ ' + tr("settings") + '</button>' +
+            '</div>';
+
+        info.querySelector("#pfGoFiles").onclick = () => showTab("files");
+        info.querySelector("#pfGoSettings").onclick = () => openSettings();
+    }
+
+    /* ---------- tiny file system kept in localStorage ---------- */
+
+    const FS_KEY = "vatsos-fs";
+
+    function defaultFs(){
+
+        return {
+            type: "folder",
+            children: {
+                "Desktop": { type: "folder", children: {} },
+                "Documents": { type: "folder", children: {
+                    "Welcome.txt": { type: "file", content: "Welcome to LinguaOS!\n\nThis is your Files app. Create folders and text files, rename them, and open them with a double-click." }
+                } },
+                "Pictures": { type: "folder", children: {
+                    "Wallpaper 1.jpg": { type: "image", src: "wallpaper1.jpg" },
+                    "Wallpaper 2.jpg": { type: "image", src: "wallpaper2.jpg" },
+                    "Wallpaper 3.jpg": { type: "image", src: "wallpaper3.jpg" },
+                    "LinguaOS.jpg": { type: "image", src: "wallpaper4.jpg" },
+                    "Waves.jpg": { type: "image", src: "wallpaper5.jpg" },
+                    "LinguaOS logo.png": { type: "image", src: "LinguaOS-logo.png" }
+                } },
+                "Downloads": { type: "folder", children: {} },
+                "Music": { type: "folder", children: {} }
+            }
+        };
+    }
+
+    function loadFs(){
+
+        try {
+            const raw = localStorage.getItem(FS_KEY);
+            if (raw) return JSON.parse(raw);
+        } catch (e) {}
+
+        return defaultFs();
+    }
+
+    let fs = loadFs();
+
+    function saveFs(){
+
+        try { localStorage.setItem(FS_KEY, JSON.stringify(fs)); } catch (e) {}
+
+        explorers.forEach(x => { if (!x.editing()) x.render(); });
+
+        if (typeof window.refreshDesktopItems === "function") window.refreshDesktopItems();
+    }
+
+    function countFiles(node){
+
+        let n = 0;
+
+        Object.values(node.children || {}).forEach(c => {
+            n += c.type === "folder" ? countFiles(c) : 1;
+        });
+
+        return n;
+    }
+
+    /* the Notes app's saved note shows up as Documents/Notes.txt */
+    function syncNotes(){
+
+        let saved = null;
+
+        try { saved = localStorage.getItem("vatsos-notes"); } catch (e) {}
+
+        if (saved === null) return;
+
+        const docs = fs.children["Documents"];
+
+        if (!docs) return;
+
+        const f = docs.children["Notes.txt"];
+
+        if (f && f.fromNotes && f.content === saved) return;
+
+        if (!f || f.fromNotes) {
+            docs.children["Notes.txt"] = { type: "file", content: saved, fromNotes: true };
+            saveFs();
+        }
+    }
+
+    /* ---------- explorer (used by the Profile window and the File Explorer app) ---------- */
+
+    const explorers = [];
+
+    function createExplorer(files){
+
+
+        let path = [];          /* e.g. ["Documents"] */
+        let selected = null;
+        let openFile = null;    /* name of the file open in the editor / viewer */
+
+        const ICON = { folder: "📁", file: "📄", image: "🖼️" };
+
+        function dirNode(p){
+
+            let n = fs;
+
+            for (const part of p) {
+
+                if (!n.children[part]) return null;
+
+                n = n.children[part];
+            }
+
+            return n;
+        }
+
+        function renderFiles(){
+
+            syncNotes();
+
+            let dir = dirNode(path);
+
+            if (!dir) { path = []; dir = fs; }
+
+            const places = Object.keys(fs.children).filter(k => fs.children[k].type === "folder");
+
+            const side = places.map(p =>
+                '<button class="fxPlace' + (path[0] === p ? ' active' : '') + '" data-place="' + p + '">' +
+                    ICON.folder + ' ' + p +
+                '</button>'
+            ).join("");
+
+            const crumbs = ['<button class="fxCrumb" data-i="-1">This PC</button>']
+                .concat(path.map((p, i) => '<span>›</span><button class="fxCrumb" data-i="' + i + '">' + esc(p) + '</button>'))
+                .join("");
+
+            let main;
+
+            if (openFile && dir.children[openFile]) {
+
+                const f = dir.children[openFile];
+
+                if (f.type === "image") {
+
+                    main =
+                        '<div class="fxView"><div class="fxViewBar"><button class="pfBtn" id="fxBack">← Back</button><b>' + esc(openFile) + '</b></div>' +
+                        '<div class="fxImg"><img src="' + esc(f.src) + '" alt=""></div></div>';
+
+                } else {
+
+                    main =
+                        '<div class="fxView"><div class="fxViewBar"><button class="pfBtn" id="fxBack">← Back</button><b>' + esc(openFile) + '</b>' +
+                        '<button class="pfBtn pfPrimary" id="fxSave">💾 Save</button><span id="fxSaved"></span></div>' +
+                        '<textarea id="fxText" spellcheck="false"></textarea></div>';
+                }
+
+            } else {
+
+                openFile = null;
+
+                const items = Object.keys(dir.children)
+                    .sort((a, b) => {
+                        const fa = dir.children[a].type === "folder", fb = dir.children[b].type === "folder";
+                        return fa === fb ? a.localeCompare(b) : (fa ? -1 : 1);
+                    })
+                    .map(name =>
+                        '<div class="fxItem' + (selected === name ? ' sel' : '') + '" data-name="' + esc(name) + '">' +
+                            '<div class="fxIco">' + ICON[dir.children[name].type] + '</div>' +
+                            '<div class="fxName">' + esc(name) + '</div>' +
+                        '</div>'
+                    ).join("");
+
+                main =
+                    '<div class="fxGrid" id="fxGrid">' +
+                        (items || '<p class="fxEmpty">This folder is empty</p>') +
+                    '</div>';
+            }
+
+            files.innerHTML =
+                '<div class="fxSide">' + side + '</div>' +
+                '<div class="fxMain">' +
+                    '<div class="fxBar">' +
+                        '<button class="fxTool" id="fxUp" title="Up">↑</button>' +
+                        '<div class="fxPath">' + crumbs + '</div>' +
+                        '<button class="fxTool" id="fxNewFolder" title="New folder">📁+</button>' +
+                        '<button class="fxTool" id="fxNewFile" title="New text file">📄+</button>' +
+                        '<button class="fxTool" id="fxRename" title="Rename">✏️</button>' +
+                        '<button class="fxTool" id="fxDelete" title="Delete">🗑</button>' +
+                    '</div>' +
+                    main +
+                '</div>';
+
+            wire(dir);
+        }
+
+        function esc(t){
+
+            return String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+
+        function uniqueName(dir, base, ext){
+
+            let name = base + (ext || "");
+            let i = 2;
+
+            while (dir.children[name]) name = base + " (" + (i++) + ")" + (ext || "");
+
+            return name;
+        }
+
+        function wire(dir){
+
+            files.querySelectorAll(".fxPlace").forEach(b => {
+                b.onclick = () => { path = [b.dataset.place]; selected = null; openFile = null; renderFiles(); };
+            });
+
+            files.querySelectorAll(".fxCrumb").forEach(b => {
+                b.onclick = () => { path = path.slice(0, parseInt(b.dataset.i, 10) + 1); selected = null; openFile = null; renderFiles(); };
+            });
+
+            files.querySelector("#fxUp").onclick = () => {
+
+                if (openFile) { openFile = null; renderFiles(); return; }
+
+                path.pop();
+                selected = null;
+                renderFiles();
+            };
+
+            const back = files.querySelector("#fxBack");
+
+            if (back) back.onclick = () => { openFile = null; renderFiles(); };
+
+            const text = files.querySelector("#fxText");
+
+            if (text) {
+
+                text.value = dir.children[openFile].content || "";
+
+                files.querySelector("#fxSave").onclick = () => {
+
+                    const f = dir.children[openFile];
+
+                    f.content = text.value;
+
+                    /* editing the synced note also updates the Notes app */
+                    if (f.fromNotes) {
+                        try { localStorage.setItem("vatsos-notes", text.value); } catch (e) {}
+                    }
+
+                    saveFs();
+
+                    const s = files.querySelector("#fxSaved");
+
+                    s.textContent = "Saved ✓";
+
+                    setTimeout(() => { s.textContent = ""; }, 1500);
+                };
+            }
+
+            files.querySelectorAll(".fxItem").forEach(el => {
+
+                el.onclick = () => {
+                    selected = el.dataset.name;
+                    files.querySelectorAll(".fxItem").forEach(x => x.classList.toggle("sel", x === el));
+                };
+
+                el.ondblclick = () => {
+
+                    const name = el.dataset.name;
+                    const node = dir.children[name];
+
+                    selected = null;
+
+                    if (node.type === "folder") path.push(name);
+                    else openFile = name;
+
+                    renderFiles();
+                };
+            });
+
+            const grid = files.querySelector("#fxGrid");
+
+            if (grid) {
+                grid.onclick = (e) => {
+                    if (e.target === grid) { selected = null; renderFiles(); }
+                };
+            }
+
+            const inRoot = path.length === 0;
+
+            files.querySelector("#fxNewFolder").onclick = () => {
+
+                if (inRoot) return flash("Open a folder first");
+
+                const name = uniqueName(dir, "New folder");
+
+                dir.children[name] = { type: "folder", children: {} };
+
+                saveFs();
+                selected = name;
+                renderFiles();
+            };
+
+            files.querySelector("#fxNewFile").onclick = () => {
+
+                if (inRoot) return flash("Open a folder first");
+
+                const name = uniqueName(dir, "New file", ".txt");
+
+                dir.children[name] = { type: "file", content: "" };
+
+                saveFs();
+                selected = name;
+                renderFiles();
+            };
+
+            files.querySelector("#fxRename").onclick = () => {
+
+                if (!selected || !dir.children[selected]) return flash("Select something first");
+
+                const next = prompt("New name:", selected);
+
+                if (!next || !next.trim() || next === selected) return;
+
+                const clean = next.trim().replace(/[\/\\]/g, "-");
+
+                if (dir.children[clean]) return flash("That name already exists");
+
+                dir.children[clean] = dir.children[selected];
+
+                delete dir.children[selected];
+
+                selected = clean;
+
+                saveFs();
+                renderFiles();
+            };
+
+            files.querySelector("#fxDelete").onclick = () => {
+
+                if (!selected || !dir.children[selected]) return flash("Select something first");
+
+                if (!confirm("Delete “" + selected + "”?")) return;
+
+                delete dir.children[selected];
+
+                selected = null;
+
+                saveFs();
+                renderFiles();
+            };
+        }
+
+        function flash(msg){
+
+            const b = files.querySelector(".fxBar");
+
+            if (!b) return;
+
+            let t = files.querySelector(".fxFlash");
+
+            if (!t) {
+                t = document.createElement("div");
+                t.className = "fxFlash";
+                files.querySelector(".fxMain").appendChild(t);
+            }
+
+            t.textContent = msg;
+
+            clearTimeout(t._h);
+
+            t._h = setTimeout(() => t.remove(), 1600);
+        }
+
+
+        const api = {
+            render: renderFiles,
+            editing: () => !!openFile,
+            goTo(parts, file){ path = parts.slice(); selected = null; openFile = file || null; }
+        };
+
+        explorers.push(api);
+
+        return api;
+    }
+
+    /* what is inside Desktop is also shown on the home screen */
+    window.getDesktopNode = function(){
+        return fs.children["Desktop"] || null;
+    };
+
+    /* the separate File Explorer app */
+
+    const exWin = document.createElement("div");
+
+    exWin.id = "explorerWindow";
+    exWin.className = "profileApp";
+
+    exWin.innerHTML =
+        '<div class="settingsHeader">' +
+            '<h2>\uD83D\uDCC1 <span data-i18n="File Explorer">File Explorer</span></h2>' +
+            '<button class="closeBtn">\u2715</button>' +
+        '</div>' +
+        '<div class="pfBody"><div class="pfPane" id="exFiles" style="display:flex"></div></div>';
+
+    exWin.querySelector(".closeBtn").onclick = () => closeApp("explorerWindow");
+
+    document.getElementById("desktop").appendChild(exWin);
+
+    const appFiles = createExplorer(exWin.querySelector("#exFiles"));
+
+    window.openExplorer = function(parts, file){
+
+        showApp("explorerWindow");
+
+        if (parts) appFiles.goTo(parts, file);
+
+        appFiles.render();
+    };
+
+    /* clicking something that lives on the desktop opens it in File Explorer */
+    window.openInFiles = function(name){
+
+        const d = fs.children["Desktop"];
+        const n = d && d.children[name];
+
+        if (!n) return;
+
+        if (n.type === "folder") window.openExplorer(["Desktop", name]);
+        else window.openExplorer(["Desktop"], name);
+    };
+
+    const profileFiles = createExplorer(files);
+
+    window.openProfile = function(){
+
+        showApp("profileWindow");
+
+        showTab("info");
+    };
+
+    APPS.profileWindow = { display: "flex", icon: "👤", key: "Profile", full: false };
+    APPS.explorerWindow = { display: "flex", icon: "📁", key: "File Explorer", full: false };
+
+})();
+
+/* ===== Files saved in "Desktop" show up on the home screen ===== */
+
+(function(){
+
+    const desktop = document.getElementById("desktop");
+    const appBox = document.getElementById("desktopIcons");
+
+    if (!desktop || !appBox) return;
+
+    const layer = document.createElement("div");
+
+    layer.id = "desktopFiles";
+
+    appBox.insertAdjacentElement("afterend", layer);
+
+    const slot = document.createElement("div");
+
+    slot.className = "iconSlot";
+    slot.style.display = "none";
+
+    layer.appendChild(slot);
+
+    const POS_KEY = "vatsos-desktop-pos";
+
+    let pos = {};
+
+    try { pos = JSON.parse(localStorage.getItem(POS_KEY) || "{}"); } catch (e) {}
+
+    let cellW = 0;
+    let cellH = 0;
+    let maxCol = 0;
+    let maxRow = 0;
+    let placed = {};      /* name -> { col, row } */
+
+    function savePos(){
+
+        try { localStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch (e) {}
+    }
+
+    function measure(){
+
+        const first = appBox.querySelector(".desktopIcon");
+
+        if (!first || !first.offsetWidth) return false;
+
+        const gap = parseFloat(getComputedStyle(appBox).rowGap) || 20;
+
+        cellW = first.offsetWidth + gap;
+        cellH = first.offsetHeight + gap;
+
+        const r = appBox.getBoundingClientRect();
+
+        maxCol = Math.max(0, Math.floor((window.innerWidth - r.left) / cellW) - 1);
+        maxRow = Math.max(0, Math.floor((window.innerHeight - 50 - r.top) / cellH) - 1);
+
+        return true;
+    }
+
+    function appCells(){
+
+        return (typeof window.appIconCells === "function") ? window.appIconCells() : [];
+    }
+
+    function isTaken(col, row, except){
+
+        if (appCells().some(c => c && c.col === col && c.row === row)) return true;
+
+        return Object.keys(placed).some(n => n !== except && placed[n].col === col && placed[n].row === row);
+    }
+
+    function nearestFree(want, except){
+
+        const w = {
+            col: Math.max(0, Math.min(want.col, maxCol)),
+            row: Math.max(0, Math.min(want.row, maxRow))
+        };
+
+        if (!isTaken(w.col, w.row, except)) return w;
+
+        let best = null;
+        let bestDist = Infinity;
+
+        for (let c = 0; c <= maxCol; c++) {
+            for (let r = 0; r <= maxRow; r++) {
+
+                if (isTaken(c, r, except)) continue;
+
+                const d = (c - w.col) * (c - w.col) + (r - w.row) * (r - w.row);
+
+                if (d < bestDist) { bestDist = d; best = { col: c, row: r }; }
+            }
+        }
+
+        return best || w;
+    }
+
+    function firstFree(except){
+
+        for (let c = 0; c <= maxCol; c++) {
+            for (let r = 0; r <= maxRow; r++) {
+                if (!isTaken(c, r, except)) return { col: c, row: r };
+            }
+        }
+
+        return { col: 0, row: 0 };
+    }
+
+    const ICON = { folder: "📁", file: "📄", image: "🖼️" };
+
+    let dragging = false;
+
+    function render(){
+
+        if (dragging || !measure()) return;
+
+        const node = typeof window.getDesktopNode === "function" ? window.getDesktopNode() : null;
+        const kids = node ? node.children : {};
+        const names = Object.keys(kids);
+
+        /* forget positions of things that no longer exist */
+        Object.keys(pos).forEach(n => { if (!kids[n]) delete pos[n]; });
+
+        placed = {};
+
+        names.forEach(n => {
+
+            const want = pos[n];
+
+            const cell = (want && !isTaken(want.col, want.row, n) && want.col <= maxCol && want.row <= maxRow)
+                ? want
+                : firstFree(n);
+
+            placed[n] = { col: cell.col, row: cell.row };
+            pos[n] = placed[n];
+        });
+
+        savePos();
+
+        layer.querySelectorAll(".deskItem").forEach(x => x.remove());
+
+        names.forEach(n => {
+
+            const el = document.createElement("div");
+
+            el.className = "desktopIcon deskItem";
+            el.dataset.name = n;
+            el.style.left = (placed[n].col * cellW) + "px";
+            el.style.top = (placed[n].row * cellH) + "px";
+
+            const ico = document.createElement("div");
+
+            ico.className = "deskIco";
+            ico.textContent = ICON[kids[n].type] || ICON.file;
+
+            const label = document.createElement("span");
+
+            label.textContent = n;
+
+            el.append(ico, label);
+
+            attach(el, n);
+
+            layer.appendChild(el);
+        });
+    }
+
+    function attach(el, name){
+
+        el.addEventListener("pointerdown", (e) => {
+
+            if (e.button !== undefined && e.button !== 0) return;
+
+            const sx = e.clientX;
+            const sy = e.clientY;
+            const l0 = parseFloat(el.style.left);
+            const t0 = parseFloat(el.style.top);
+
+            let moved = false;
+
+            e.preventDefault();
+
+            dragging = true;
+
+            try { el.setPointerCapture(e.pointerId); } catch (err) {}
+
+            const onMove = (ev) => {
+
+                const dx = ev.clientX - sx;
+                const dy = ev.clientY - sy;
+
+                if (!moved && Math.hypot(dx, dy) < 5) return;
+
+                moved = true;
+
+                el.classList.add("dragging");
+
+                el.style.left = (l0 + dx) + "px";
+                el.style.top = (t0 + dy) + "px";
+
+                /* outline where it will land, like the app icons */
+                const t = nearestFree({
+                    col: Math.round(parseFloat(el.style.left) / cellW),
+                    row: Math.round(parseFloat(el.style.top) / cellH)
+                }, name);
+
+                slot.style.display = "block";
+                slot.style.left = (t.col * cellW) + "px";
+                slot.style.top = (t.row * cellH) + "px";
+                slot.style.width = el.offsetWidth + "px";
+                slot.style.height = el.offsetHeight + "px";
+            };
+
+            const stop = () => {
+
+                window.removeEventListener("pointermove", onMove);
+                window.removeEventListener("pointerup", stop);
+                window.removeEventListener("pointercancel", stop);
+
+                dragging = false;
+
+                el.classList.remove("dragging");
+
+                slot.style.display = "none";
+
+                /* a plain click opens it, just like the app icons */
+                if (!moved) {
+
+                    if (typeof window.openInFiles === "function") window.openInFiles(name);
+
+                    return;
+                }
+
+                const want = {
+                    col: Math.round(parseFloat(el.style.left) / cellW),
+                    row: Math.round(parseFloat(el.style.top) / cellH)
+                };
+
+                placed[name] = nearestFree(want, name);
+
+                pos[name] = placed[name];
+
+                savePos();
+
+                el.classList.add("snap");
+
+                setTimeout(() => el.classList.remove("snap"), 200);
+
+                el.style.left = (placed[name].col * cellW) + "px";
+                el.style.top = (placed[name].row * cellH) + "px";
+            };
+
+            window.addEventListener("pointermove", onMove);
+            window.addEventListener("pointerup", stop);
+            window.addEventListener("pointercancel", stop);
+        });
+
+        el.addEventListener("dragstart", (e) => e.preventDefault());
+    }
+
+    window.deskItemCells = () => Object.keys(placed).map(n => placed[n]);
+
+    window.refreshDesktopItems = render;
+
+    if (window.ResizeObserver) new ResizeObserver(render).observe(appBox);
+
+    window.addEventListener("resize", render);
+
+    render();
+
+})();
+
 Object.keys(APPS).forEach(addWindowControls);
 
 
@@ -1501,6 +2278,8 @@ Object.keys(APPS).forEach(addWindowControls);
         return true;
     }
 
+    window.appIconCells = () => cells.slice();
+
     function clampCell(c){
         return {
             col: Math.max(0, Math.min(c.col, maxCol)),
@@ -1509,6 +2288,10 @@ Object.keys(APPS).forEach(addWindowControls);
     }
 
     function taken(col, row, except){
+
+        if (typeof window.deskItemCells === "function" &&
+            window.deskItemCells().some(c => c.col === col && c.row === row)) return true;
+
         return cells.some((c, i) => i !== except && c && c.col === col && c.row === row);
     }
 
@@ -1786,7 +2569,9 @@ function makeDraggable(win){
     "notesWindow",
     "deadstopWindow",
     "browserWindow",
-    "youtubeWindow"
+    "youtubeWindow",
+    "profileWindow",
+    "explorerWindow"
 ].forEach(id => {
 
     const win = document.getElementById(id);
