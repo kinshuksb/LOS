@@ -1531,7 +1531,6 @@ APPS.youtubeWindow = { display: "flex", icon: "▶️", key: "youtube", full: tr
                     "Wallpaper 2.jpg": { type: "image", src: "wallpaper2.jpg" },
                     "Wallpaper 3.jpg": { type: "image", src: "wallpaper3.jpg" },
                     "LinguaOS.jpg": { type: "image", src: "wallpaper4.jpg" },
-                    "Waves.jpg": { type: "image", src: "wallpaper5.jpg" },
                     "LinguaOS logo.png": { type: "image", src: "LinguaOS-logo.png" }
                 } },
                 "Downloads": { type: "folder", children: {} },
@@ -1557,8 +1556,6 @@ APPS.youtubeWindow = { display: "flex", icon: "▶️", key: "youtube", full: tr
         try { localStorage.setItem(FS_KEY, JSON.stringify(fs)); } catch (e) {}
 
         explorers.forEach(x => { if (!x.editing()) x.render(); });
-
-        if (typeof window.refreshDesktopItems === "function") window.refreshDesktopItems();
     }
 
     function countFiles(node){
@@ -1893,11 +1890,6 @@ APPS.youtubeWindow = { display: "flex", icon: "▶️", key: "youtube", full: tr
         return api;
     }
 
-    /* what is inside Desktop is also shown on the home screen */
-    window.getDesktopNode = function(){
-        return fs.children["Desktop"] || null;
-    };
-
     /* the separate File Explorer app */
 
     const exWin = document.createElement("div");
@@ -1927,18 +1919,6 @@ APPS.youtubeWindow = { display: "flex", icon: "▶️", key: "youtube", full: tr
         appFiles.render();
     };
 
-    /* clicking something that lives on the desktop opens it in File Explorer */
-    window.openInFiles = function(name){
-
-        const d = fs.children["Desktop"];
-        const n = d && d.children[name];
-
-        if (!n) return;
-
-        if (n.type === "folder") window.openExplorer(["Desktop", name]);
-        else window.openExplorer(["Desktop"], name);
-    };
-
     const profileFiles = createExplorer(files);
 
     window.openProfile = function(){
@@ -1950,277 +1930,6 @@ APPS.youtubeWindow = { display: "flex", icon: "▶️", key: "youtube", full: tr
 
     APPS.profileWindow = { display: "flex", icon: "👤", key: "Profile", full: false };
     APPS.explorerWindow = { display: "flex", icon: "📁", key: "File Explorer", full: false };
-
-})();
-
-/* ===== Files saved in "Desktop" show up on the home screen ===== */
-
-(function(){
-
-    const desktop = document.getElementById("desktop");
-    const appBox = document.getElementById("desktopIcons");
-
-    if (!desktop || !appBox) return;
-
-    const layer = document.createElement("div");
-
-    layer.id = "desktopFiles";
-
-    appBox.insertAdjacentElement("afterend", layer);
-
-    const slot = document.createElement("div");
-
-    slot.className = "iconSlot";
-    slot.style.display = "none";
-
-    layer.appendChild(slot);
-
-    const POS_KEY = "vatsos-desktop-pos";
-
-    let pos = {};
-
-    try { pos = JSON.parse(localStorage.getItem(POS_KEY) || "{}"); } catch (e) {}
-
-    let cellW = 0;
-    let cellH = 0;
-    let maxCol = 0;
-    let maxRow = 0;
-    let placed = {};      /* name -> { col, row } */
-
-    function savePos(){
-
-        try { localStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch (e) {}
-    }
-
-    function measure(){
-
-        const first = appBox.querySelector(".desktopIcon");
-
-        if (!first || !first.offsetWidth) return false;
-
-        const gap = parseFloat(getComputedStyle(appBox).rowGap) || 20;
-
-        cellW = first.offsetWidth + gap;
-        cellH = first.offsetHeight + gap;
-
-        const r = appBox.getBoundingClientRect();
-
-        maxCol = Math.max(0, Math.floor((window.innerWidth - r.left) / cellW) - 1);
-        maxRow = Math.max(0, Math.floor((window.innerHeight - 50 - r.top) / cellH) - 1);
-
-        return true;
-    }
-
-    function appCells(){
-
-        return (typeof window.appIconCells === "function") ? window.appIconCells() : [];
-    }
-
-    function isTaken(col, row, except){
-
-        if (appCells().some(c => c && c.col === col && c.row === row)) return true;
-
-        return Object.keys(placed).some(n => n !== except && placed[n].col === col && placed[n].row === row);
-    }
-
-    function nearestFree(want, except){
-
-        const w = {
-            col: Math.max(0, Math.min(want.col, maxCol)),
-            row: Math.max(0, Math.min(want.row, maxRow))
-        };
-
-        if (!isTaken(w.col, w.row, except)) return w;
-
-        let best = null;
-        let bestDist = Infinity;
-
-        for (let c = 0; c <= maxCol; c++) {
-            for (let r = 0; r <= maxRow; r++) {
-
-                if (isTaken(c, r, except)) continue;
-
-                const d = (c - w.col) * (c - w.col) + (r - w.row) * (r - w.row);
-
-                if (d < bestDist) { bestDist = d; best = { col: c, row: r }; }
-            }
-        }
-
-        return best || w;
-    }
-
-    function firstFree(except){
-
-        for (let c = 0; c <= maxCol; c++) {
-            for (let r = 0; r <= maxRow; r++) {
-                if (!isTaken(c, r, except)) return { col: c, row: r };
-            }
-        }
-
-        return { col: 0, row: 0 };
-    }
-
-    const ICON = { folder: "📁", file: "📄", image: "🖼️" };
-
-    let dragging = false;
-
-    function render(){
-
-        if (dragging || !measure()) return;
-
-        const node = typeof window.getDesktopNode === "function" ? window.getDesktopNode() : null;
-        const kids = node ? node.children : {};
-        const names = Object.keys(kids);
-
-        /* forget positions of things that no longer exist */
-        Object.keys(pos).forEach(n => { if (!kids[n]) delete pos[n]; });
-
-        placed = {};
-
-        names.forEach(n => {
-
-            const want = pos[n];
-
-            const cell = (want && !isTaken(want.col, want.row, n) && want.col <= maxCol && want.row <= maxRow)
-                ? want
-                : firstFree(n);
-
-            placed[n] = { col: cell.col, row: cell.row };
-            pos[n] = placed[n];
-        });
-
-        savePos();
-
-        layer.querySelectorAll(".deskItem").forEach(x => x.remove());
-
-        names.forEach(n => {
-
-            const el = document.createElement("div");
-
-            el.className = "desktopIcon deskItem";
-            el.dataset.name = n;
-            el.style.left = (placed[n].col * cellW) + "px";
-            el.style.top = (placed[n].row * cellH) + "px";
-
-            const ico = document.createElement("div");
-
-            ico.className = "deskIco";
-            ico.textContent = ICON[kids[n].type] || ICON.file;
-
-            const label = document.createElement("span");
-
-            label.textContent = n;
-
-            el.append(ico, label);
-
-            attach(el, n);
-
-            layer.appendChild(el);
-        });
-    }
-
-    function attach(el, name){
-
-        el.addEventListener("pointerdown", (e) => {
-
-            if (e.button !== undefined && e.button !== 0) return;
-
-            const sx = e.clientX;
-            const sy = e.clientY;
-            const l0 = parseFloat(el.style.left);
-            const t0 = parseFloat(el.style.top);
-
-            let moved = false;
-
-            e.preventDefault();
-
-            dragging = true;
-
-            try { el.setPointerCapture(e.pointerId); } catch (err) {}
-
-            const onMove = (ev) => {
-
-                const dx = ev.clientX - sx;
-                const dy = ev.clientY - sy;
-
-                if (!moved && Math.hypot(dx, dy) < 5) return;
-
-                moved = true;
-
-                el.classList.add("dragging");
-
-                el.style.left = (l0 + dx) + "px";
-                el.style.top = (t0 + dy) + "px";
-
-                /* outline where it will land, like the app icons */
-                const t = nearestFree({
-                    col: Math.round(parseFloat(el.style.left) / cellW),
-                    row: Math.round(parseFloat(el.style.top) / cellH)
-                }, name);
-
-                slot.style.display = "block";
-                slot.style.left = (t.col * cellW) + "px";
-                slot.style.top = (t.row * cellH) + "px";
-                slot.style.width = el.offsetWidth + "px";
-                slot.style.height = el.offsetHeight + "px";
-            };
-
-            const stop = () => {
-
-                window.removeEventListener("pointermove", onMove);
-                window.removeEventListener("pointerup", stop);
-                window.removeEventListener("pointercancel", stop);
-
-                dragging = false;
-
-                el.classList.remove("dragging");
-
-                slot.style.display = "none";
-
-                /* a plain click opens it, just like the app icons */
-                if (!moved) {
-
-                    if (typeof window.openInFiles === "function") window.openInFiles(name);
-
-                    return;
-                }
-
-                const want = {
-                    col: Math.round(parseFloat(el.style.left) / cellW),
-                    row: Math.round(parseFloat(el.style.top) / cellH)
-                };
-
-                placed[name] = nearestFree(want, name);
-
-                pos[name] = placed[name];
-
-                savePos();
-
-                el.classList.add("snap");
-
-                setTimeout(() => el.classList.remove("snap"), 200);
-
-                el.style.left = (placed[name].col * cellW) + "px";
-                el.style.top = (placed[name].row * cellH) + "px";
-            };
-
-            window.addEventListener("pointermove", onMove);
-            window.addEventListener("pointerup", stop);
-            window.addEventListener("pointercancel", stop);
-        });
-
-        el.addEventListener("dragstart", (e) => e.preventDefault());
-    }
-
-    window.deskItemCells = () => Object.keys(placed).map(n => placed[n]);
-
-    window.refreshDesktopItems = render;
-
-    if (window.ResizeObserver) new ResizeObserver(render).observe(appBox);
-
-    window.addEventListener("resize", render);
-
-    render();
 
 })();
 
@@ -2278,8 +1987,6 @@ Object.keys(APPS).forEach(addWindowControls);
         return true;
     }
 
-    window.appIconCells = () => cells.slice();
-
     function clampCell(c){
         return {
             col: Math.max(0, Math.min(c.col, maxCol)),
@@ -2288,10 +1995,6 @@ Object.keys(APPS).forEach(addWindowControls);
     }
 
     function taken(col, row, except){
-
-        if (typeof window.deskItemCells === "function" &&
-            window.deskItemCells().some(c => c.col === col && c.row === row)) return true;
-
         return cells.some((c, i) => i !== except && c && c.col === col && c.row === row);
     }
 
