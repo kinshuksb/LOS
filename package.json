@@ -5,7 +5,7 @@
     "type": "module",
     "description": "A small browser operating system with six Indian languages.",
     "scripts": {
-        "start": "python -m http.server 8000",
+        "start": "node server.mjs",
         "test": "node --test tests/"
     }
 }

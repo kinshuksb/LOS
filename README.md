@@ -72,18 +72,16 @@ a helpful warning instead of a broken desktop.
 ```sh
 git clone https://github.com/kinshuksb/LOS.git
 cd LOS
-python -m http.server 8000
-```
-
-Then open <http://localhost:8000/>.
-
-With Node installed you can use:
-
-```sh
 npm start
 ```
 
-There is no build step. Edit a file, refresh the page.
+Then open <http://localhost:8000/>. Use `npm start -- --port 3000` for another
+port.
+
+`npm start` runs `server.mjs`, a tiny static server built on Node's standard
+library — no dependencies, no Python, no build step. Any other static file
+server pointed at this folder works equally well. Node 18 or newer is
+recommended.
 
 ## Tests
 
@@ -122,6 +120,7 @@ in any browser tab.
 
 ```
 index.html               shell markup + module entry
+server.mjs               dependency-free local static server
 manifest.webmanifest     PWA manifest
 sw.js                    service worker
 css/
