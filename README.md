@@ -1,112 +1,153 @@
-<div align="center">
+<p align="center">
+  <img src="assets/img/logo.png" width="120" alt="LinguaOS logo">
+</p>
 
-<img src="LinguaOS-logo.png" width="150" alt="LinguaOS logo">
+<h1 align="center">LinguaOS</h1>
 
-# LinguaOS
+<p align="center">
+  A tiny desktop that lives in your browser — Paint, Notes, Files, a web browser,
+  YouTube and a reaction game, in six Indian languages.
+</p>
 
-**A desktop operating system that runs entirely in your browser.**
+<p align="center">
+  <a href="https://kinshuksb.github.io/LOS/"><strong>Open LinguaOS →</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#getting-started">Run it locally</a>
+  &nbsp;·&nbsp;
+  <a href="#tests">Tests</a>
+</p>
 
-No framework. No build step. No dependencies — just HTML, CSS and vanilla JavaScript.
-
-[**▶ Open LinguaOS**](https://kinshuksb.github.io/LOS/) · [Report an issue](https://github.com/kinshuksb/LOS/issues)
-
-</div>
-
----
+![LinguaOS desktop with Paint open](assets/img/screenshot.jpg)
 
 ## What it is
 
-LinguaOS (LOS) is a fake desktop environment built for the web. It boots, drops you on a
-wallpaper, and lets you open draggable, minimisable app windows — with a small
-app suite that actually does things and saves your data in `localStorage`.
+LinguaOS is a small, self-contained desktop environment built with plain
+HTML, CSS and JavaScript. There is no framework, no bundler and no install
+step — the whole OS is a set of ES modules served straight from a folder.
 
-It was built as a school project around one idea: **an OS that understands Indian
-languages**. The UI ships in six languages, and the Notes app converts English typing into
-Devanagari, Bengali, Tamil or Telugu script as you type.
+Type in English letters and LinguaOS can write in Devanagari, Bengali, Tamil or
+Telugu. Everything you create stays in your own browser.
 
-## Features
+## Apps
 
-### Desktop & window manager
-- Boot screen with logo and spinner
-- Draggable desktop icons with snap-to-grid placement that survives reloads
-- Windows you can drag, minimise to a taskbar chip, maximise, and stack
-- Live clock that follows the selected language's locale
-
-### Apps
 | App | What it does |
 | --- | --- |
-| 🎨 **Paint** | 10 tools — pen, pencil, marker, highlighter, brush, spray, dotted, rainbow, round & square erasers. Palette + custom colour, size slider, undo/redo (15 steps), clear, export as PNG. `Ctrl+Z` / `Ctrl+Y` supported. |
-| 📝 **Notes** | Autosaved notes, plus voice typing through the Web Speech API in the selected language. |
-| 🌐 **Browser** | Tabbed browser with an address bar, search fallback and "open externally" escape hatch. |
-| ▶️ **YouTube** | Tabbed YouTube viewer that parses video, playlist and channel links and plays them through public Invidious servers (with a server switcher). |
-| 👤 **Profile / Files** | A virtual file system: folders, text files and images. Create, rename, delete, edit and view. Notes are mirrored into `Documents/Notes.txt`. |
-| 🎮 **Deadstop** | A reaction-time game embedded in its own window, with ranks, jokes and a personal best. |
-| ⚙️ **Settings** | Wallpapers, language picker and developer credits. |
+| **Paint** | Eight pens, two erasers, a 18-colour palette, live size preview, undo/redo and PNG export. The canvas survives resizing. |
+| **Notes** | Autosaving notes with voice typing, read-aloud and a live transliteration preview. Notes are mirrored to `Documents/Notes.txt`. |
+| **Files** | Folders, text files and images in a virtual file system. Upload by picker or drag-and-drop, rename, delete, download and set any image as wallpaper. |
+| **Browser** | Tabs, back/forward history, URL bar with search fallback and an "open in a real tab" escape hatch. |
+| **YouTube** | Videos and playlists use YouTube's official no-cookie embed. Search, channels and trending use a public [Invidious](https://invidious.io/) server, with a server switch in the toolbar. |
+| **Deadstop** | A reaction-time game with ranks, roasts and a personal best. Space, Enter, click or tap all work. |
+| **Settings** | Wallpapers, accent colours, six languages, transliteration toggle, storage details, install prompt and a reset. |
 
-### Languages
-English, हिन्दी (Hindi), বাংলা (Bengali), தமிழ் (Tamil), తెలుగు (Telugu) and मराठी (Marathi).
+The shell itself includes a draggable and resizable window manager, minimise /
+maximise, taskbar chips, a searchable start menu, a clock, desktop icons you can
+drag between grid cells, in-OS dialogs, toasts and a `file://` warning.
 
-The Notes app has a transliteration engine: type `namaste dost`, press Space, and get
-`नमस्ते दोस्त`. It handles consonant clusters, matras, anusvara, short e/o in Tamil/Telugu,
-and a dictionary of common words that can't be spelled phonetically.
+## Languages
 
-## Run it locally
+| Language | Script | Transliteration |
+| --- | --- | --- |
+| English | Latin | — |
+| हिन्दी (Hindi) | Devanagari | ✅ |
+| मराठी (Marathi) | Devanagari | ✅ |
+| বাংলা (Bengali) | Bengali | ✅ |
+| தமிழ் (Tamil) | Tamil | ✅ |
+| తెలుగు (Telugu) | Telugu | ✅ |
 
-Clone the repo and open `index.html`, or serve the folder:
+Switch language from **Settings → Language**. With transliteration enabled
+(the `अ` button in the taskbar, or Settings → Typing), letters typed into any
+text field are converted to the selected script. Notes always use the current
+language script; URL bars opt out.
 
-```bash
-# any static server works
-npx serve .
-# or
+Fonts are self-hosted: **Inter** for UI, **Outfit** for display and **Orbitron**
+for Deadstop, with Noto Sans / Nirmala UI / Sangam fallbacks for Indic scripts.
+No requests go to Google Fonts.
+
+## Getting started
+
+ES modules need to be served over HTTP. Opening `index.html` directly will show
+a helpful warning instead of a broken desktop.
+
+```sh
+git clone https://github.com/kinshuksb/LOS.git
+cd LOS
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Then open <http://localhost:8000/>.
 
-Opening the file directly works too, but a local server is recommended because some
-browser features (iframes, speech recognition) behave better over `http://`.
+With Node installed you can use:
+
+```sh
+npm start
+```
+
+There is no build step. Edit a file, refresh the page.
+
+## Tests
+
+The transliteration engine is pure JavaScript, so it is tested with Node's
+built-in runner:
+
+```sh
+node --test tests/
+```
+
+or:
+
+```sh
+npm test
+```
+
+## PWA
+
+LinguaOS ships a web app manifest and a service worker. Install it from
+Settings → System (or your browser's install button) and it opens like a normal
+app. After the first visit the shell works offline; a navigation is
+network-first, so a new deploy is picked up on the next reload.
+
+## Privacy
+
+LinguaOS has no backend and no analytics. Notes, files, wallpapers and settings
+are stored in `localStorage` under the `linguaos:` namespace, with a one-time
+migration from the old `vatsos-*` keys.
+
+The Browser app loads whatever site you ask for inside a sandboxed iframe. The
+YouTube app talks to YouTube's embed player and to a public Invidious instance
+for search and channels; those services see their own requests, as they would
+in any browser tab.
 
 ## Project structure
 
 ```
-index.html        # boot screen, desktop, windows
-style.css         # all styling
-script.js         # languages, transliteration, paint, windows, file system
-deadstop/         # the reaction game (loaded in an iframe)
-*.jpg / *.png     # wallpapers, logo, channel art
+index.html               shell markup + module entry
+manifest.webmanifest     PWA manifest
+sw.js                    service worker
+css/
+  tokens.css             design tokens + self-hosted @font-face
+  base.css               reset, boot, controls, toasts, dialogs
+  desktop.css            desktop, icons, taskbar, start menu
+  windows.css            window chrome
+  apps/                  per-app styles
+js/
+  main.js                boot sequence
+  core/                  storage, i18n, transliteration, IME, window manager,
+                         file system, wallpaper, speech, PWA, dialogs
+  apps/                  Paint, Notes, Files, Browser, YouTube, Deadstop, Settings
+  i18n/                  six language packs
+games/deadstop/          the standalone game document
+tests/                   transliteration tests
+assets/                  logo, art, wallpapers, icons, self-hosted fonts
 ```
-
-Everything is client-side. Saved data lives in `localStorage` under keys starting with
-`vatsos-` (notes, language, wallpapers, file system, icon positions).
-
-## Known limitations
-
-- Many sites (Google, YouTube itself) refuse to be embedded in an iframe — use the **↗**
-  button in the Browser to open the page in a real tab.
-- The YouTube app depends on public Invidious instances, which can go down. Use **⇄** to
-  switch servers.
-- Wallpaper images ship as full-size JPEGs, so the first load can take a few seconds on a
-  slow connection.
-- The OS is laid out for desktop-sized screens; the window and icon layout is not adapted
-  for phones yet.
-- Voice typing needs Chrome or Edge.
-- Everything is stored per-browser in `localStorage`; clearing site data wipes the OS.
-
-## A note on the history
-
-This project was developed by saving folder snapshots instead of using Git. The commit
-history in this repo was reconstructed from those snapshots, oldest first:
-
-1. `feat: Deadstop reaction game` — the standalone game
-2. `feat: LinguaOS desktop shell` — the OS, Paint, Notes, languages
-3. `feat: embed Deadstop and add browser, YouTube, profile and files`
-4. `fix: style profile and file explorer, drop unstable desktop icons`
-5. `docs: add README and GitHub Pages entry point`
 
 ## Credits
 
-Built by **Kinshuk** ([@kinshuksb](https://github.com/kinshuksb)) with **@VatsVerse**.
+Built by **Kinshuk** ([@kinshuksb](https://github.com/kinshuksb)) with
+**[@VatsVerse](https://www.youtube.com/@VatsVerse)**.
 
-Special thanks: **@Aarav** (game), **@Aryansh** (game).
+Special thanks to **@Aarav** and **@Aryansh** for the game.
 
-Version 1.0 · Build: Stable
+## License
+
+[MIT](LICENSE) © Kinshuk
