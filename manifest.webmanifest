@@ -1,0 +1,65 @@
+{
+    "id": "./",
+    "name": "LinguaOS",
+    "short_name": "LinguaOS",
+    "description": "A small browser operating system with Paint, Notes, Files, a browser, YouTube and a reaction game — in six Indian languages.",
+    "lang": "en",
+    "dir": "ltr",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "display_override": ["window-controls-overlay", "standalone"],
+    "orientation": "any",
+    "background_color": "#05060a",
+    "theme_color": "#06070b",
+    "categories": ["productivity", "entertainment", "education"],
+    "icons": [
+        {
+            "src": "assets/img/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/img/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/img/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Paint",
+            "short_name": "Paint",
+            "url": "./?app=paint",
+            "icons": [
+                {
+                    "src": "assets/img/icons/icon-192.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        },
+        {
+            "name": "Notes",
+            "short_name": "Notes",
+            "url": "./?app=notes"
+        },
+        {
+            "name": "Browser",
+            "short_name": "Browser",
+            "url": "./?app=browser"
+        },
+        {
+            "name": "Files",
+            "short_name": "Files",
+            "url": "./?app=files"
+        }
+    ]
+}
