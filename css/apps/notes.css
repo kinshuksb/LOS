@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Notes
+   ========================================================================== */
+
+.notes-app {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+}
+
+.notes-text {
+    flex: 1;
+    min-height: 120px;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: var(--text-lg);
+    line-height: 1.65;
+    resize: none;
+    outline: none;
+    transition: border-color var(--fast) var(--ease),
+        box-shadow var(--fast) var(--ease);
+}
+.notes-text:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.notes-text::placeholder {
+    color: var(--text-faint);
+}
+
+.notes-hint {
+    min-height: 17px;
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+}
+
+.notes-bar {
+    display: flex;
+    gap: 8px;
+}
+.notes-bar .btn {
+    flex: 1;
+}
+.notes-bar .notes-voice {
+    flex: 2;
+}
+.notes-voice.is-recording {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+}
+
+.notes-status {
+    min-height: 17px;
+    color: var(--text-dim);
+    font-size: var(--text-sm);
+}
+.notes-status.is-error {
+    color: var(--danger);
+}

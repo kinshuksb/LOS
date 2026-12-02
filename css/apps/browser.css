@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Tabbed apps (Browser, YouTube)
+   ========================================================================== */
+
+.tabs-app {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    position: relative;
+    background: var(--surface);
+}
+
+.tabs-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 6px 10px 0;
+    background: var(--surface-2);
+}
+.tabs-list {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.tabs-list::-webkit-scrollbar {
+    display: none;
+}
+.tab-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 92px;
+    max-width: 200px;
+    padding: 8px 8px 8px 12px;
+    border-radius: 10px 10px 0 0;
+    background: var(--surface-3);
+    color: var(--text-dim);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: background var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.tab-item:hover {
+    background: var(--surface-4);
+}
+.tab-item.is-active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: inset 0 2px 0 var(--accent);
+}
+.tab-label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.tab-x {
+    display: grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-xs);
+    background: none;
+    color: inherit;
+    font-size: 10px;
+    opacity: 0.6;
+}
+.tab-x:hover {
+    background: rgba(255, 255, 255, 0.16);
+    opacity: 1;
+}
+.tabs-new {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 3px;
+    border: none;
+    border-radius: var(--radius-xs);
+    background: none;
+    color: var(--text-dim);
+    font-size: 19px;
+}
+.tabs-new:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+}
+
+.tabs-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 10px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+.tabs-tool {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--surface-3);
+    color: var(--text);
+    font-size: 15px;
+    transition: background var(--fast) var(--ease);
+}
+.tabs-tool:hover {
+    background: var(--surface-4);
+}
+.tabs-tool:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+.tabs-url {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: var(--text-md);
+    outline: none;
+}
+.tabs-url:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.tabs-url::placeholder {
+    color: var(--text-faint);
+}
+
+.tabs-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    background: #0c0d12;
+}
+.tab-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #fff;
+}
+.tab-frame[hidden] {
+    display: none;
+}
+
+.tabs-progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    opacity: 0;
+    transition: width 180ms var(--ease), opacity 180ms var(--ease);
+    pointer-events: none;
+}
+.tabs-progress.is-on {
+    opacity: 1;
+    width: 82%;
+    transition: width 2.4s cubic-bezier(0.1, 0.7, 0.2, 1);
+}
+
+/* ---------- Home pages --------------------------------------------------- */
+
+.tab-home {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 22px;
+    overflow-y: auto;
+    text-align: center;
+}
+.tab-home[hidden] {
+    display: none;
+}
+.home-glyph {
+    font-size: 60px;
+    line-height: 1;
+}
+.home-logo {
+    width: 108px;
+}
+.home-title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+}
+.home-search {
+    display: flex;
+    gap: 8px;
+    width: min(560px, 100%);
+}
+.home-search input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    padding: 0 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: var(--text-md);
+    outline: none;
+}
+.home-search input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.home-go {
+    padding: 0 22px;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+}
+.home-go:hover {
+    background: color-mix(in srgb, var(--accent) 85%, white);
+}
+.home-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+}
+.home-links button {
+    padding: 9px 17px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: var(--text-sm);
+}
+.home-links button:hover {
+    background: var(--surface-3);
+    border-color: var(--line-strong);
+}
+.home-note {
+    max-width: 520px;
+    color: var(--text-faint);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+}
+.home-msg {
+    min-height: 18px;
+    color: var(--danger);
+    font-size: var(--text-sm);
+}
+
+@media (max-width: 760px) {
+    .tab-item {
+        min-width: 76px;
+    }
+    .tabs-tool[data-act="back"],
+    .tabs-tool[data-act="forward"],
+    .tabs-tool[data-act="home"],
+    .tabs-tool[data-act="switch"] {
+        display: none;
+    }
+    .home-glyph {
+        font-size: 46px;
+    }
+}

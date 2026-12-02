@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Paint
+   ========================================================================== */
+
+.paint-app {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.paint-side {
+    width: 158px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 13px 12px;
+    overflow-y: auto;
+    background: var(--surface-2);
+    border-right: 1px solid var(--line);
+}
+.paint-side--right {
+    width: 198px;
+    border-right: none;
+    border-left: 1px solid var(--line);
+}
+
+.paint-panel .panel-title {
+    margin: 0 0 8px;
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+.tool-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 2px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: var(--surface-3);
+    color: var(--text);
+    font-size: var(--text-xs);
+    transition: background var(--fast) var(--ease),
+        border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.tool-btn:hover {
+    background: var(--surface-4);
+    transform: translateY(-1px);
+}
+.tool-btn.is-active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent-soft);
+}
+.tool-ico {
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji",
+        sans-serif;
+    font-size: 19px;
+    line-height: 1;
+}
+
+.paint-stage {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    margin: 12px;
+    border-radius: var(--radius-md);
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 4px 20px rgba(0, 0, 0, 0.35);
+}
+.paint-stage canvas {
+    position: absolute;
+    inset: 0;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+}
+.swatch {
+    aspect-ratio: 1;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    transition: transform var(--fast) var(--ease);
+}
+.swatch:hover {
+    transform: scale(1.14);
+}
+.swatch.is-active {
+    border-color: #fff;
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.custom-color {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-3);
+    font-size: var(--text-sm);
+}
+.custom-color input {
+    width: 42px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.size-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 82px;
+    border-radius: var(--radius-sm);
+    background: #fff;
+}
+.size-preview {
+    flex-shrink: 0;
+}
+.size-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 10px;
+    font-size: var(--text-sm);
+}
+.size-row input {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--accent);
+}
+.size-row span {
+    min-width: 44px;
+    color: var(--text-dim);
+    text-align: right;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+.action-btn {
+    padding: 9px 4px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--surface-3);
+    color: var(--text);
+    font-size: var(--text-sm);
+    transition: background var(--fast) var(--ease);
+}
+.action-btn:hover {
+    background: var(--surface-4);
+}
+
+@media (max-width: 760px) {
+    .paint-side {
+        width: 120px;
+        padding: 10px 8px;
+        gap: 14px;
+    }
+    .paint-side--right {
+        width: 150px;
+    }
+    .paint-stage {
+        margin: 8px;
+    }
+    .tool-grid {
+        gap: 5px;
+    }
+    .tool-btn {
+        padding: 6px 1px;
+        font-size: 10px;
+    }
+}
