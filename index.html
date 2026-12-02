@@ -3,369 +3,127 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>LinguaOS</title>
+    <meta name="description"
+        content="LinguaOS is a small browser operating system with a paint app, notes, files, a web browser, YouTube and a reaction game — in six Indian languages.">
+    <meta name="theme-color" content="#06070b">
+    <meta name="color-scheme" content="dark">
 
-    <link rel="stylesheet" href="style.css">
+    <meta property="og:title" content="LinguaOS">
+    <meta property="og:description"
+        content="A tiny desktop in your browser. Six languages, Paint, Notes, Files, Browser and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kinshuksb.github.io/LOS/">
+    <meta property="og:image" content="https://kinshuksb.github.io/LOS/assets/img/screenshot.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LinguaOS">
+    <meta name="twitter:description"
+        content="A tiny desktop in your browser, with Paint, Notes, Files, Browser, YouTube and a reaction game.">
+    <meta name="twitter:image" content="https://kinshuksb.github.io/LOS/assets/img/screenshot.jpg">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="assets/img/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="LinguaOS">
+
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/windows.css">
+    <link rel="stylesheet" href="css/apps/paint.css">
+    <link rel="stylesheet" href="css/apps/notes.css">
+    <link rel="stylesheet" href="css/apps/files.css">
+    <link rel="stylesheet" href="css/apps/browser.css">
+    <link rel="stylesheet" href="css/apps/settings.css">
+    <link rel="stylesheet" href="css/apps/deadstop.css">
 </head>
 
 <body>
 
-    <div id="boot">
-        <img src="LinguaOS-logo.png" id="logo">
-        <div class="spinner"></div>
+    <!-- Boot screen. Hidden as soon as the shell is ready, not on a fixed timer. -->
+    <div class="boot" id="boot" role="status" aria-live="polite">
+        <img class="boot-logo" src="assets/img/logo.png" alt="" draggable="false">
+        <div class="boot-name">Lingua<span>OS</span></div>
+        <div class="boot-bar"><span></span></div>
+        <div class="boot-status">Starting up</div>
     </div>
 
-   <div id="desktop">
-
-<div id="desktopIcons">
-
-    <div class="desktopIcon"
-     onclick="openBrowser()">
-        🌐
-        <span data-i18n="browser">Browser</span>
-    </div>
-
-    <div class="desktopIcon"
-     onclick="openPaint()">
-        🎨
-        <span data-i18n="paint">Paint</span>
-    </div>
-
-    <div class="desktopIcon"
-     onclick="openYT()">
-        <img src="youtube-logo.png" class="appLogo" alt="">
-        <span data-i18n="youtube">YouTube</span>
-    </div>
-
-    <div class="desktopIcon"
-     onclick="openNotes()">
-        📝
-        <span data-i18n="notes">Notes</span>
-    </div>
-
-   <div class="desktopIcon"
-     onclick="openSettings()">
-
-    ⚙️
-
-    <span data-i18n="settings">Settings</span>
-  </div>
-
-    <div class="desktopIcon"
-     onclick="openDeadstop()">
-        🎮
-        <span data-i18n="deadstop">Deadstop</span>
-    </div>
-
-    <div class="desktopIcon"
-     onclick="openExplorer()">
-        📁
-        <span data-i18n="File Explorer">File Explorer</span>
-    </div>
-
-</div>
-
-<div id="settingsWindow">
-
-    <div class="settingsHeader">
-
-        <h2>⚙️ <span data-i18n="settings">Settings</span></h2>
-
-        <button class="closeBtn"
-                onclick="closeSettings()">
-            ✕
-        </button>
-
-    </div>
-
-    <button class="settingBtn"
-        onclick="openWallpaper()">
-       🖼 <span data-i18n="wallpaper">Wallpaper</span>
-   </button>
-
-    <button class="settingBtn"
-        onclick="openLanguage()">
-       🌍 <span data-i18n="language">Language</span>
-   </button>
-
-    <button class="settingBtn"
-        onclick="openDeveloper()">
-        👨‍💻 <span data-i18n="developer">Developer</span>
-</button>
-
-</div>
-
-
-</div>
-
-   <div id="taskbar">
-
-    <div class="left"></div>
-
-    <div class="apps">
-
-        <img src="Yt Channel Logo.png"
-       class="taskIcon"
-       onclick="toggleProfile()">
-
-
-        <button onclick="openYT()"><img src="youtube-logo.png" class="appLogo" alt="YouTube"></button>
-        <button onclick="openPaint()">🎨</button>
-        <button onclick="openNotes()">📝</button>
-        <button onclick="openBrowser()">🌐</button>
-
-    </div>
-
-    <div id="clock"></div>
-
-</div>  
-
-<div id="profileCard">
-
-    <img src="Yt Channel Logo.png" class="avatar">
-
-    <h3>User</h3>
-
-    <p>#User-#$@2</p>
-
-    <small data-i18n="guest">Guest Account</small>
-
-</div> 
-
-<div id="developerWindow">
-
-    <div class="settingsHeader">
-
-        <h2>👨‍💻 <span data-i18n="developer">Developer</span></h2>
-
-        <button class="closeBtn"
-                onclick="closeDeveloper()">
-            ✕
-        </button>
-
-    </div>
-
-    <p>⚡ LinguaOS ⚡</p>
-
-    <p data-i18n="createdBy">Created By:</p>
-    <p>@VatsVerse<br>
-       @Kinshuk</p>
-
-    <p data-i18n="thanks">Special Thanks:</p>
-    <p>@Aarav(Game)<br>
-       @Aryansh(Game)
-       
-    </p>
-
-    <p data-i18n="version">Version: 1.0</p>
-
-    <p data-i18n="build">Build: Stable</p>
-
-    <p data-i18n="apps">Apps Installed:</p>
-
-    <p>🌐 <span data-i18n="browser">Browser</span> ✅</p>
-    <p>▶️ <span data-i18n="youtube">YouTube</span> ✅</p>
-    <p>🎨 <span data-i18n="paint">Paint</span> ✅</p>
-    <p>📝 <span data-i18n="notes">Notes</span> ✅</p>
-    <p>🎮 <span data-i18n="deadstop">Deadstop</span> ✅</p>
-
-</div>
-
-<div id="wallpaperWindow">
-
-    <div class="settingsHeader">
-
-        <h2>🖼 <span data-i18n="wallpaper">Wallpaper</span></h2>
-
-        <button class="closeBtn"
-                onclick="closeWallpaper()">
-            ✕
-        </button>
-
-    </div>
-
-    <button class="settingBtn"
-            onclick="setWallpaper('wallpaper1.jpg')">
-        <span data-i18n="Nature">Wallpaper1</span>
-    </button>
-
-    <button class="settingBtn"
-            onclick="setWallpaper('wallpaper2.jpg')">
-        <span data-i18n="Cyber City">Wallpaper 2</span>
-    </button>
-
-    <button class="settingBtn"
-            onclick="setWallpaper('wallpaper3.jpg')">
-        <span data-i18n="Anime">Wallpaper 3</span>
-    </button>
-
-    <button class="settingBtn"
-            onclick="setWallpaper('wallpaper4.jpg')">
-        <span data-i18n="LinguaOS">LinguaOS</span>
-    </button>
-
-</div>
-
-<div id="paintWindow">
-
-   <div class="paintHeader">
-
-    <h2>🎨 Paint</h2>
-
-    <button class="closeBtn"
-            onclick="closePaint()">
-        ✕
-    </button>
-
-</div>
-
-
-    <div class="paintBody">
-
-        <div class="paintSide">
-
-            <div>
-                <p class="panelTitle">Pens</p>
-                <div class="toolGrid">
-                    <button class="toolBtn active" data-tool="pen" onclick="setPaintTool('pen')" title="Pen"><span class="ico">✒️</span>Pen</button>
-                    <button class="toolBtn" data-tool="pencil" onclick="setPaintTool('pencil')" title="Pencil"><span class="ico">✏️</span>Pencil</button>
-                    <button class="toolBtn" data-tool="marker" onclick="setPaintTool('marker')" title="Marker"><span class="ico">🖊</span>Marker</button>
-                    <button class="toolBtn" data-tool="highlighter" onclick="setPaintTool('highlighter')" title="Highlighter"><span class="ico">🖍</span>Highlight</button>
-                    <button class="toolBtn" data-tool="brush" onclick="setPaintTool('brush')" title="Soft brush"><span class="ico">🖌</span>Brush</button>
-                    <button class="toolBtn" data-tool="spray" onclick="setPaintTool('spray')" title="Spray paint"><span class="ico">💨</span>Spray</button>
-                    <button class="toolBtn" data-tool="dotted" onclick="setPaintTool('dotted')" title="Dotted line"><span class="ico">⚫</span>Dotted</button>
-                    <button class="toolBtn" data-tool="rainbow" onclick="setPaintTool('rainbow')" title="Rainbow pen"><span class="ico">🌈</span>Rainbow</button>
-                </div>
-            </div>
-
-            <div>
-                <p class="panelTitle">Erasers</p>
-                <div class="toolGrid">
-                    <button class="toolBtn" data-tool="eraser" onclick="setPaintTool('eraser')" title="Round eraser"><span class="ico">🧽</span>Round</button>
-                    <button class="toolBtn" data-tool="squareEraser" onclick="setPaintTool('squareEraser')" title="Square eraser"><span class="ico">⬜</span>Square</button>
-                </div>
-            </div>
-
+    <main class="desktop" id="desktop">
+        <div class="desktop-icons" id="desktopIcons" role="list" aria-label="Desktop apps"></div>
+    </main>
+
+    <footer class="taskbar" id="taskbar">
+        <div class="taskbar-left">
+            <button class="start-btn" id="startBtn" type="button" aria-haspopup="true" aria-expanded="false"
+                aria-controls="startMenu" title="Start">
+                <img src="assets/img/logo.png" alt="" draggable="false">
+            </button>
+            <div class="task-chips" id="taskChips" role="toolbar" aria-label="Open apps"></div>
         </div>
 
-        <div class="paintArea" id="paintArea">
-            <canvas id="paintCanvas"
-                    width="500"
-                    height="300">
-            </canvas>
+        <div class="taskbar-tray">
+            <button class="tray-btn" id="imeBtn" type="button" aria-pressed="false"
+                title="Type in Indian scripts">अ</button>
+            <button class="tray-btn profile-btn" id="profileBtn" type="button" aria-haspopup="true"
+                aria-expanded="false" title="Profile">
+                <img src="assets/img/avatar.png" alt="" draggable="false">
+            </button>
+            <div class="clock" id="clock"></div>
         </div>
+    </footer>
 
-        <div class="paintSide right">
+    <section class="start-menu" id="startMenu" hidden aria-label="Start menu">
+        <label class="start-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="startSearch" type="search" autocomplete="off" spellcheck="false"
+                placeholder="Search apps" aria-label="Search apps" data-ime="off">
+        </label>
+        <div class="start-grid" id="startGrid" role="list"></div>
+        <div class="start-foot" id="startFoot"></div>
+    </section>
 
-            <div>
-                <p class="panelTitle">Colors</p>
-                <div id="paintSwatches" class="swatchGrid"></div>
-                <label class="customColor">
-                    <span>Custom</span>
-                    <input type="color" id="paintColor" value="#000000" title="Pick any color">
-                </label>
+    <aside class="profile-card" id="profileCard" hidden aria-label="Profile"></aside>
+
+    <div class="toasts" id="toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+    <div id="modalRoot"></div>
+
+    <div class="ime-preview" id="imePreview" hidden aria-hidden="true"></div>
+
+    <noscript>
+        <div class="file-warning">
+            <div class="file-warning-card">
+                <h1>JavaScript is off</h1>
+                <p>LinguaOS is built with JavaScript. Enable it and reload the page.</p>
             </div>
-
-            <div>
-                <p class="panelTitle">Size</p>
-                <div class="sizeBox"><div id="sizePreview"></div></div>
-                <div class="sizeRow">
-                    <input type="range" id="paintSize" min="1" max="100" value="2">
-                    <span><b id="paintSizeVal">2</b>px</span>
-                </div>
-            </div>
-
-            <div>
-                <p class="panelTitle">Actions</p>
-                <div class="actionGrid">
-                    <button class="actionBtn" onclick="paintUndo()" title="Undo (Ctrl+Z)">↶ Undo</button>
-                    <button class="actionBtn" onclick="paintRedo()" title="Redo (Ctrl+Y)">↷ Redo</button>
-                    <button class="actionBtn" onclick="clearPaint()" title="Clear canvas">🗑 Clear</button>
-                    <button class="actionBtn" onclick="savePaint()" title="Save as PNG">💾 Save</button>
-                </div>
-            </div>
-
         </div>
+    </noscript>
 
+    <div class="file-warning" id="fileWarning" hidden>
+        <div class="file-warning-card">
+            <h1>LinguaOS needs a local server</h1>
+            <p>
+                This page uses ES modules, which browsers refuse to load from
+                <code>file://</code>. Open a terminal in this folder and run:
+            </p>
+            <pre><code>python -m http.server 8000</code></pre>
+            <p>Then visit <a href="http://localhost:8000/">http://localhost:8000/</a>.</p>
+        </div>
     </div>
 
-</div>
+    <script>
+        /* Module scripts cannot run from file://, so explain why before the
+           shell silently fails to boot. */
+        if (location.protocol === "file:") {
+            document.getElementById("fileWarning").hidden = false;
+            document.getElementById("boot").hidden = true;
+        }
+    </script>
 
-<div id="deadstopWindow">
-
-    <div class="settingsHeader">
-
-        <h2>🎮 <span data-i18n="deadstop">Deadstop</span></h2>
-
-        <button class="closeBtn"
-                onclick="closeDeadstop()">
-            ✕
-        </button>
-
-    </div>
-
-    <iframe id="deadstopFrame" title="Deadstop"></iframe>
-
-</div>
-
-<div id="languageWindow">
-
-    <div class="settingsHeader">
-
-        <h2>🌍 <span data-i18n="language">Language</span></h2>
-
-        <button class="closeBtn"
-                onclick="closeLanguage()">
-            ✕
-        </button>
-
-    </div>
-
-    <p class="hint" data-i18n="chooseLang">Choose your language</p>
-
-    <div id="languageList"></div>
-
-</div>
-
-<div id="notesWindow">
-
-    <div class="settingsHeader">
-
-        <h2>📝 <span data-i18n="notes">Notes</span></h2>
-
-        <button class="closeBtn"
-                onclick="closeNotes()">
-            ✕
-        </button>
-
-    </div>
-
-    <textarea id="notesText"
-              data-i18n-placeholder="placeholder"></textarea>
-
-    <div class="notesBar">
-
-        <button id="micBtn"
-                class="settingBtn"
-                onclick="toggleVoice()"></button>
-
-        <button class="settingBtn"
-                onclick="clearNotes()"
-                data-i18n="clear">Clear</button>
-
-        <button class="settingBtn"
-                onclick="saveNotes()"
-                data-i18n="save">Save</button>
-
-    </div>
-
-    <small id="notesStatus"></small>
-
-</div>
-
-</div>
-    <script src="script.js"></script>
+    <script type="module" src="js/main.js"></script>
 
 </body>
 

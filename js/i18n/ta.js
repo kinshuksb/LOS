@@ -1,0 +1,200 @@
+export default {
+    name: "தமிழ்",
+    voice: "ta-IN",
+    t: {
+        browser: "உலாவி",
+        paint: "பெயிண்ட்",
+        youtube: "யூடியூப்",
+        notes: "குறிப்புகள்",
+        files: "கோப்புகள்",
+        settings: "அமைப்புகள்",
+        deadstop: "டெட்ஸ்டாப்",
+
+        start: "தொடங்கு",
+        searchApps: "ஆப்களைத் தேடு",
+        restart: "மீள்தொடக்கம்",
+        open: "திற",
+        profile: "சுயவிவரம்",
+        guest: "விருந்தினர் கணக்கு",
+        user: "பயனர்",
+        openFiles: "கோப்புகளைத் திற",
+
+        appearance: "தோற்றம்",
+        wallpaper: "வால்பேப்பர்",
+        accent: "முக்கிய நிறம்",
+        language: "மொழி",
+        typing: "தட்டச்சு",
+        ime: "இந்திய எழுத்துக்களில் தட்டச்சு செய்",
+        imeHint:
+            "இயக்கத்தில் இருக்கும்போது, எந்த உரைப்பெட்டியிலும் ஆங்கில எழுத்துகள் தேர்ந்தெடுத்த மொழியாக மாறும்.",
+        system: "சிஸ்டம்",
+        about: "பற்றி",
+        reset: "LinguaOS மீட்டமை",
+        resetHint:
+            "இந்த உலாவியிலிருந்து உங்கள் குறிப்புகள், கோப்புகள், வால்பேப்பர், அமைப்புகளை நீக்கும்.",
+        resetConfirm:
+            "LinguaOS மீட்டமைக்கவா? இந்த உலாவியில் சேமித்த அனைத்தும் அழியும்.",
+
+        save: "சேமி",
+        saved: "சேமிக்கப்பட்டது",
+        clear: "அழி",
+        close: "மூடு",
+        cancel: "ரத்து",
+        ok: "சரி",
+        delete: "நீக்கு",
+        rename: "பெயர் மாற்று",
+        newFolder: "புதிய கோப்புறை",
+        newFile: "புதிய உரைக் கோப்பு",
+        upload: "பதிவேற்று",
+        download: "பதிவிறக்கு",
+        setWallpaper: "வால்பேப்பராக அமை",
+
+        emptyFolder: "இந்தக் கோப்புறை காலியாக உள்ளது",
+        selectFirst: "முதலில் ஒன்றைத் தேர்ந்தெடு",
+        nameExists: "இந்தப் பெயர் ஏற்கனவே உள்ளது",
+        deleteConfirm: "“{name}” நீக்கவா?",
+        deleteFolderConfirm: "“{name}” மற்றும் உள்ளே உள்ள அனைத்தையும் நீக்கவா?",
+        quotaFull:
+            "சேமிப்பு நிரம்பியது. சில கோப்புகளை நீக்கி மீண்டும் முயற்சி செய்.",
+        unsupportedFile:
+            "உரை மற்றும் படக் கோப்புகள் மட்டுமே பதிவேற்ற முடியும்.",
+
+        voiceStart: "பேசி எழுது",
+        voiceStop: "நிறுத்து",
+        voiceUnsupported:
+            "இந்த உலாவியில் குரல் தட்டச்சு ஆதரிக்கப்படவில்லை. Chrome அல்லது Edge பயன்படுத்து.",
+        readAloud: "சத்தமாக வாசி",
+        stopReading: "வாசிப்பை நிறுத்து",
+
+        newTab: "புதிய தாவல்",
+        closeTab: "தாவலை மூடு",
+        reload: "மீண்டும் ஏற்று",
+        home: "முகப்பு",
+        back: "பின்",
+        forward: "முன்",
+        go: "செல்",
+        openExternal: "உண்மையான தாவலில் திற",
+        searchOrUrl: "தேடு அல்லது இணைய முகவரி இடு",
+        ytPlaceholder: "YouTube தேடு அல்லது வீடியோ இணைப்பை ஒட்டு",
+        serverSwitch: "வேறு சேவையகத்தை முயற்சி செய்",
+        loading: "ஏற்றுகிறது…",
+
+        welcome: "LinguaOS-க்கு வருக",
+        typeHint: "ஆங்கில எழுத்துகளில் தட்டச்சு செய்து, Space அழுத்து",
+        createdBy: "உருவாக்கியவர்",
+        thanks: "சிறப்பு நன்றி",
+        license: "MIT உரிமம்",
+        madeWith: "எளிய HTML, CSS, JavaScript-ல் உருவாக்கப்பட்டது",
+        version: "பதிப்பு",
+        build: "பில்ட்",
+        appsInstalled: "நிறுவப்பட்ட செயலிகள்",
+        filesSaved: "சேமித்த கோப்புகள்",
+        storageNote: "எல்லாம் இந்த உலாவியில் சேமிக்கப்படுகிறது.",
+
+        wpNature: "இயற்கை",
+        wpCity: "சைபர் சிட்டி",
+        wpAnime: "அனிமே",
+        wpLingua: "LinguaOS",
+
+        /* About */
+        developer: "உருவாக்குநர்",
+        apps: "ஆப்கள்",
+        chooseLang: "உங்கள் மொழியைத் தேர்ந்தெடுங்கள்",
+        invalidName: "இந்தப் பெயர் அனுமதிக்கப்படவில்லை",
+
+        /* Shell additions */
+        openApps: "திறந்த ஆப்கள்",
+        minimize: "சிறிதாக்கு",
+        maximize: "பெரிதாக்கு",
+        restore: "மீட்டமை",
+        noResults: "ஆப் எதுவும் இல்லை",
+        on: "இயக்கு",
+        off: "அணை",
+        imeOn: "எழுத்துரு தட்டச்சு இயக்கப்பட்டது — ஆங்கில எழுத்துகள் தேர்ந்த மொழியில் மாறும்",
+        imeOff: "எழுத்துரு தட்டச்சு அணைக்கப்பட்டது",
+        storage: "சேமிப்பு",
+        foldersSaved: "{count} கோப்புறைகள் சேமிக்கப்பட்டன",
+        installApp: "LinguaOS ஐ நிறுவு",
+        installHint: "சாதனத்தில் ஆப்பாகச் சேர்க்கவும்; இணையம் இல்லாமலும் இயங்கும்.",
+        install: "நிறுவு",
+        installed: "LinguaOS நிறுவப்பட்டது",
+        offlineReady: "ஆஃப்லைனுக்குத் தயார்",
+        offlineHint: "ஆப் தற்காலிகச் சேமிப்பில் உள்ளது; இணையம் இல்லாமலும் திறக்கும்.",
+        liveSite: "நேரடி தளம்",
+        reportIssue: "சிக்கலைத் தெரிவி",
+        languageChanged: "மொழி மாற்றப்பட்டது",
+        with: "உடன்",
+        game: "விளையாட்டு",
+
+        /* Dialogs and messages */
+        confirm: "உறுதிப்படுத்து",
+        notice: "அறிவிப்பு",
+        required: "இது தேவை.",
+        create: "உருவாக்கு",
+        createFailed: "உருவாக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
+        renameFailed: "பெயர் மாற்ற முடியவில்லை.",
+        deleteFailed: "நீக்க முடியவில்லை.",
+        deleted: "நீக்கப்பட்டது",
+        cleared: "அழிக்கப்பட்டது",
+        discard: "மாற்றங்களை விடு",
+        discardChanges: "மாற்றங்களை விடவா?",
+        discardChangesText: "உங்கள் மாற்றங்கள் சேமிக்கப்படவில்லை; அவை நிரந்தரமாகப் போய்விடும்.",
+        invalidAddress: "இந்த முகவரி சரியானது அல்ல.",
+        cannotDownload: "இந்தக் கோப்பை பதிவிறக்க முடியாது.",
+        uploadFailed: "சில கோப்புகள் பதிவேற்றப்படவில்லை.",
+        uploaded: "{count} கோப்புகள் பதிவேற்றப்பட்டன",
+        wallpaperSet: "வால்பேப்பர் மாற்றப்பட்டது",
+        wallpaperFailed: "வால்பேப்பர் அமைக்க முடியவில்லை.",
+        uploadWallpaper: "உங்கள் படம்",
+
+        /* Files */
+        places: "இடங்கள்",
+        thisPC: "இந்தக் கணினி",
+        up: "மேலே",
+
+        /* Paint */
+        colors: "நிறங்கள்",
+        size: "அளவு",
+        actions: "செயல்கள்",
+        undo: "செயல்தவிர்",
+        redo: "மீண்டும் செய்",
+        pens: "பேனாக்கள்",
+        erasers: "அழிப்பான்கள்",
+        customColor: "உங்கள் நிறம்",
+
+        /* Notes */
+        clearNotes: "குறிப்புகளை அழி",
+        clearNotesConfirm: "உங்கள் குறிப்புகள் அனைத்தும் அழியும். இதை மீட்க முடியாது.",
+        notesHint: "எதையும் எழுதுங்கள் — தானாகச் சேமிக்கப்படும்.",
+        placeholder: "உங்கள் எண்ணங்களை இங்கே எழுதுங்கள்…",
+        nothingToRead: "படிக்க முதலில் ஏதாவது எழுதுங்கள்.",
+
+        /* Browser and YouTube */
+        browserNote:
+            "சில தளங்கள் ஃபிரேமில் திறக்காது. அவற்றுக்கு ↗ அழுத்துங்கள்.",
+        playlist: "பிளேலிஸ்ட்",
+        watchYoutube: "YouTube பாருங்கள்",
+        vatsVerseChannel: "@VatsVerse சேனல்",
+        trending: "பிரபலமானவை",
+        openYouTube: "YouTube திற",
+        youtubeNote:
+            "வீடியோக்கள் அதிகாரப்பூர்வ YouTube embed-இல் இயங்கும். தேடல் மற்றும் சேனல்கள் Invidious வழியாக வரும்.",
+
+        /* Network */
+        offline: "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள் — எல்லாம் உள்ளூராக இயங்கும்.",
+        online: "மீண்டும் ஆன்லைனில்",
+        updateReady: "புதிய பதிப்பு தயார் — LinguaOS ஐ மீளேற்றுங்கள்.",
+
+        /* Paint tools */
+        toolPen: "பேனா",
+        toolPencil: "பென்சில்",
+        toolMarker: "மார்க்கர்",
+        toolHighlighter: "ஹைலைட்டர்",
+        toolBrush: "தூரிகை",
+        toolSpray: "தெளிப்பு",
+        toolDotted: "புள்ளி",
+        toolRainbow: "வானவில்",
+        toolEraser: "வட்ட அழிப்பான்",
+        toolSquareEraser: "சதுர அழிப்பான்"
+    }
+};

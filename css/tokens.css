@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Self-hosted fonts
+   Inter (UI), Outfit (display) and Orbitron (game). Latin subset only.
+   ========================================================================== */
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Outfit";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../assets/fonts/outfit-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Orbitron";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("../assets/fonts/orbitron-latin.woff2") format("woff2");
+}
+
+/* ==========================================================================
+   LinguaOS design tokens
+   One place for colours, type, spacing, motion and stacking order.
+   ========================================================================== */
+
+:root {
+    /* ---- Type ---------------------------------------------------------- */
+    /* Inter for UI, Outfit for display. Indic fallbacks are listed explicitly
+       so the six supported scripts render consistently on every platform. */
+    --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+        "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali",
+        "Noto Sans Tamil", "Noto Sans Telugu", "Nirmala UI",
+        "Devanagari Sangam MN", "Bangla Sangam MN", "Tamil Sangam MN",
+        "Telugu Sangam MN", sans-serif;
+    --font-display: "Outfit", "Inter", system-ui, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas,
+        "Liberation Mono", monospace;
+
+    --text-xs: 11px;
+    --text-sm: 12.5px;
+    --text-md: 14px;
+    --text-lg: 16px;
+    --text-xl: 20px;
+    --text-2xl: 26px;
+
+    /* ---- Colour -------------------------------------------------------- */
+    --bg: #06070b;
+    --surface: #14141c;
+    --surface-2: #1c1c26;
+    --surface-3: #262633;
+    --surface-4: #313142;
+    --text: #f3f5f9;
+    --text-dim: #a2a8b6;
+    --text-faint: #6d7383;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.16);
+
+    --accent: #20d9ff;
+    --accent-ink: #04151b;
+    --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+    --accent-glow: color-mix(in srgb, var(--accent) 38%, transparent);
+
+    --danger: #ff5c6c;
+    --danger-soft: rgba(255, 92, 108, 0.16);
+    --ok: #37d67a;
+    --warn: #ffb020;
+
+    /* ---- Shape & depth ------------------------------------------------- */
+    --radius-xs: 6px;
+    --radius-sm: 9px;
+    --radius-md: 13px;
+    --radius-lg: 18px;
+    --radius-xl: 26px;
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.42);
+    --shadow-lg: 0 26px 70px rgba(0, 0, 0, 0.6);
+
+    /* ---- Motion -------------------------------------------------------- */
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --fast: 130ms;
+    --normal: 220ms;
+
+    /* ---- Stacking ------------------------------------------------------ */
+    --z-desktop: 1;
+    --z-window: 100;
+    --z-taskbar: 9000;
+    --z-popover: 9100;
+    --z-menu: 9200;
+    --z-modal: 9500;
+    --z-toast: 9600;
+    --z-boot: 9999;
+
+    /* ---- Chrome -------------------------------------------------------- */
+    --taskbar-h: 52px;
+    --titlebar-h: 42px;
+}
+
+/* Accent themes, switched from Settings → Appearance */
+:root[data-accent="violet"] {
+    --accent: #a78bfa;
+    --accent-ink: #14082c;
+}
+:root[data-accent="emerald"] {
+    --accent: #34d399;
+    --accent-ink: #03170f;
+}
+:root[data-accent="amber"] {
+    --accent: #fbbf24;
+    --accent-ink: #1a1200;
+}
+:root[data-accent="rose"] {
+    --accent: #fb7185;
+    --accent-ink: #22060c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --fast: 0ms;
+        --normal: 0ms;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}

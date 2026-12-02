@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Window chrome
+   ========================================================================== */
+
+.window {
+    position: fixed;
+    z-index: var(--z-window);
+    display: flex;
+    flex-direction: column;
+    min-width: 320px;
+    min-height: 200px;
+    max-width: calc(100vw - 14px);
+    max-height: calc(100vh - var(--taskbar-h) - 8px);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    color: var(--text);
+    user-select: text;
+    animation: window-in 180ms var(--ease);
+}
+.window.is-active {
+    box-shadow: var(--shadow-lg);
+    border-color: color-mix(in srgb, var(--accent) 26%, var(--line-strong));
+}
+.window.is-min {
+    display: none;
+}
+.window.is-max {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: calc(100vh - var(--taskbar-h)) !important;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    border: none;
+}
+@keyframes window-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+}
+
+.window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: var(--titlebar-h);
+    flex-shrink: 0;
+    padding: 0 8px 0 12px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--surface-2) 92%, white 2%),
+        var(--surface-2)
+    );
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+}
+.window.is-max .window-bar {
+    cursor: default;
+}
+.window:not(.is-active) .window-bar {
+    background: var(--surface-2);
+}
+.window:not(.is-active) .window-title h2 {
+    color: var(--text-dim);
+}
+
+.window-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    pointer-events: none;
+}
+.window-icon {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    font-size: 16px;
+    line-height: 1;
+}
+.window-icon img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+.window-title h2 {
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.window-actions {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+}
+.win-btn {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 13px;
+    line-height: 1;
+    transition: background var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.win-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+}
+.win-btn.win-close:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+.window-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ---------- Small screens: every window becomes full screen --------------- */
+
+@media (max-width: 760px) {
+    .window {
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: calc(100vh - var(--taskbar-h)) !important;
+        max-width: none;
+        max-height: none;
+        border: none;
+        border-radius: 0;
+    }
+    .window-bar {
+        cursor: default;
+    }
+    .window-title h2 {
+        font-size: var(--text-md);
+    }
+}
