@@ -1,12 +1,22 @@
 /* ==========================================================================
-   Taskbar, start menu, profile popover, clock and the transliteration toggle.
+   Taskbar, start menu, profile popover, clock and the language selector.
    ========================================================================== */
 
-import { el, clear, clamp } from "./dom.js";
-import { t, langInfo, currentLang } from "./i18n.js";
+import { el, clear } from "./dom.js";
+import { t, langInfo, currentLang, setLanguage, LANG_CODES } from "./i18n.js";
 import { APP_NAME, VERSION, REPO_URL } from "./config.js";
-import { isImeEnabled, setImeEnabled } from "./ime.js";
 import { toast } from "./toast.js";
+
+/* A single native character makes the current language recognisable at a
+   glance: Devanagari, Bengali, Tamil, Telugu, or a Latin A for English. */
+const LANG_GLYPHS = {
+    en: "A",
+    hi: "अ",
+    mr: "अ",
+    bn: "অ",
+    ta: "அ",
+    te: "అ"
+};
 
 function iconNode(icon, className) {
     if (typeof icon === "string" && /^\s*</.test(icon)) {
@@ -23,7 +33,8 @@ export function initTaskbar({ wm, onRestart }) {
     const startFoot = document.getElementById("startFoot");
     const profileBtn = document.getElementById("profileBtn");
     const profileCard = document.getElementById("profileCard");
-    const imeBtn = document.getElementById("imeBtn");
+    const langBtn = document.getElementById("langBtn");
+    const langMenu = document.getElementById("langMenu");
     const clock = document.getElementById("clock");
     const chips = document.getElementById("taskChips");
 
@@ -78,6 +89,7 @@ export function initTaskbar({ wm, onRestart }) {
 
     function openStart() {
         closeProfile();
+        closeLang();
         searchTerm = "";
         if (startSearch) startSearch.value = "";
         renderStart();
@@ -211,6 +223,7 @@ export function initTaskbar({ wm, onRestart }) {
 
     function openProfile() {
         closeStart();
+        closeLang();
         renderProfile();
         profileCard.hidden = false;
         profileBtn.setAttribute("aria-expanded", "true");
@@ -247,6 +260,13 @@ export function initTaskbar({ wm, onRestart }) {
         ) {
             closeProfile();
         }
+        if (
+            !langMenu.hidden &&
+            !langMenu.contains(event.target) &&
+            !langBtn.contains(event.target)
+        ) {
+            closeLang();
+        }
     });
 
     document.addEventListener("keydown", (event) => {
@@ -259,26 +279,100 @@ export function initTaskbar({ wm, onRestart }) {
             closeProfile();
             profileBtn.focus();
         }
+        if (!langMenu.hidden) {
+            closeLang();
+            langBtn.focus();
+        }
     });
 
-    /* ---------- Transliteration toggle ------------------------------------ */
+    /* ---------- Language selector ----------------------------------------- */
 
-    function renderIme() {
-        const on = isImeEnabled();
-        imeBtn.classList.toggle("is-on", on);
-        imeBtn.setAttribute("aria-pressed", on ? "true" : "false");
-        imeBtn.title = t("ime") + (on ? " · " + t("on") : " · " + t("off"));
-        imeBtn.setAttribute("aria-label", imeBtn.title);
+    function renderLangMenu() {
+        clear(langMenu);
+        langMenu.setAttribute("aria-label", t("chooseLang"));
+        langMenu.append(
+            el("div", { class: "lang-menu-title", text: t("chooseLang") })
+        );
+
+        for (const code of LANG_CODES) {
+            const info = langInfo(code);
+            const active = code === currentLang;
+
+            langMenu.append(
+                el(
+                    "button",
+                    {
+                        class: "lang-item" + (active ? " is-active" : ""),
+                        type: "button",
+                        role: "menuitemradio",
+                        "aria-checked": active ? "true" : "false",
+                        onclick: () => selectLang(code)
+                    },
+                    el("span", { class: "lang-native", text: info.name }),
+                    el("span", { class: "lang-code", text: code.toUpperCase() }),
+                    active ? el("span", { class: "lang-tick", text: "✓" }) : null
+                )
+            );
+        }
     }
 
-    imeBtn.addEventListener("click", () => {
-        const next = !isImeEnabled();
-        setImeEnabled(next);
-        renderIme();
-        toast(next ? t("imeOn") : t("imeOff"), next ? "ok" : "info");
+    function renderLang() {
+        langBtn.textContent = LANG_GLYPHS[currentLang] || "🌐";
+
+        const label = t("language") + ": " + langInfo().name;
+        langBtn.title = label;
+        langBtn.setAttribute("aria-label", label);
+        langMenu.setAttribute("aria-label", t("chooseLang"));
+
+        if (!langMenu.hidden) renderLangMenu();
+    }
+
+    function positionLangMenu() {
+        const rect = langBtn.getBoundingClientRect();
+        langMenu.style.right = Math.max(8, window.innerWidth - rect.right) + "px";
+    }
+
+    function openLang() {
+        closeStart();
+        closeProfile();
+        renderLangMenu();
+        langMenu.hidden = false;
+        langBtn.setAttribute("aria-expanded", "true");
+        positionLangMenu();
+
+        const current =
+            langMenu.querySelector(".lang-item.is-active") ||
+            langMenu.querySelector(".lang-item");
+        if (current) requestAnimationFrame(() => current.focus());
+    }
+
+    function closeLang() {
+        langMenu.hidden = true;
+        langBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleLang() {
+        if (langMenu.hidden) openLang();
+        else closeLang();
+    }
+
+    function selectLang(code) {
+        closeLang();
+        if (code === currentLang) return;
+        setLanguage(code);
+        toast(t("languageChanged"), "ok");
+    }
+
+    langBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        toggleLang();
     });
 
-    document.addEventListener("linguaos:ime", renderIme);
+    langMenu.addEventListener("pointerdown", (event) => event.stopPropagation());
+
+    window.addEventListener("resize", () => {
+        if (!langMenu.hidden) positionLangMenu();
+    });
 
     /* ---------- Clock ----------------------------------------------------- */
 
@@ -328,7 +422,7 @@ export function initTaskbar({ wm, onRestart }) {
         startMenu.setAttribute("aria-label", t("start"));
         renderStart();
         renderProfile();
-        renderIme();
+        renderLang();
         renderClock();
         if (!startFoot.dataset.done) {
             /* footer was built once; rebuild its labels below */
@@ -354,7 +448,7 @@ export function initTaskbar({ wm, onRestart }) {
 
     renderStart();
     renderProfile();
-    renderIme();
+    renderLang();
     startSearch.placeholder = t("searchApps");
     startSearch.setAttribute("aria-label", t("searchApps"));
     startBtn.setAttribute("aria-label", t("start"));

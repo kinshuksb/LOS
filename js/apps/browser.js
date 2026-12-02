@@ -1,25 +1,41 @@
 /* ==========================================================================
-   Browser: a tabbed web view with address bar, search fallback, history and
-   an "open in a real tab" escape hatch for sites that refuse to be framed.
+   Browser: a tabbed web view with an address bar, history, quick links to
+   embeddable sites and an "open in a real tab" escape hatch for the rest.
    ========================================================================== */
 
 import { el } from "../core/dom.js";
 import { t } from "../core/i18n.js";
 import { TabbedView } from "../core/tabbed.js";
 
+/* Only sites that permit framing belong here. Google, Bing, DuckDuckGo and
+   GitHub all send X-Frame-Options or frame-ancestors, so linking to them would
+   only produce a blank pane. These four render inside the browser. */
 const QUICK_LINKS = [
-    { label: "Wikipedia", url: "https://en.wikipedia.org" },
-    { label: "Bing", url: "https://www.bing.com" },
-    { label: "DuckDuckGo", url: "https://duckduckgo.com" },
-    { label: "GitHub", url: "https://github.com" }
+    { label: "Wikipedia", url: "https://www.wikipedia.org" },
+    { label: "Wiktionary", url: "https://en.wiktionary.org" },
+    {
+        label: "OpenStreetMap",
+        url: "https://www.openstreetmap.org/export/embed.html?bbox=68.1,6.7,97.4,35.7&layer=mapnik"
+    },
+    { label: "Internet Archive", url: "https://archive.org" }
 ];
 
 function resolve(text) {
     let url;
 
-    if (/^https?:\/\//i.test(text)) url = text;
-    else if (/^[^\s]+\.[a-z]{2,}([/?#].*)?$/i.test(text)) url = "https://" + text;
-    else url = "https://www.bing.com/search?q=" + encodeURIComponent(text);
+    if (/^https?:\/\//i.test(text)) {
+        url = text;
+    } else if (
+        /^(?:localhost|(?:\d{1,3}\.){3}\d{1,3})(?::\d+)?(?:[/?#].*)?$/i.test(text)
+    ) {
+        url = "http://" + text;
+    } else if (/^(?:[\w-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#].*)?$/i.test(text)) {
+        url = "https://" + text;
+    } else {
+        /* No embedded web search: every major engine blocks framing, so a
+           query would only produce a blank tab. */
+        return { error: t("notAddress") };
+    }
 
     let title = text;
 
@@ -92,7 +108,6 @@ export function createBrowserApp() {
             const tabbed = new TabbedView({
                 body,
                 cfg: {
-                    placeholder: t("searchOrUrl"),
                     showSwitch: false,
                     resolve,
                     createHome

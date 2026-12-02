@@ -65,8 +65,8 @@
         </div>
 
         <div class="taskbar-tray">
-            <button class="tray-btn" id="imeBtn" type="button" aria-pressed="false"
-                title="Type in Indian scripts">अ</button>
+            <button class="tray-btn lang-btn" id="langBtn" type="button" aria-haspopup="menu"
+                aria-expanded="false" title="Language">अ</button>
             <button class="tray-btn profile-btn" id="profileBtn" type="button" aria-haspopup="true"
                 aria-expanded="false" title="Profile">
                 <img src="assets/img/avatar.png" alt="" draggable="false">
@@ -86,6 +86,8 @@
     </section>
 
     <aside class="profile-card" id="profileCard" hidden aria-label="Profile"></aside>
+
+    <div class="lang-menu" id="langMenu" hidden role="menu" aria-label="Language"></div>
 
     <div class="toasts" id="toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
 

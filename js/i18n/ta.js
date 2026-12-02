@@ -74,7 +74,7 @@ export default {
         forward: "முன்",
         go: "செல்",
         openExternal: "உண்மையான தாவலில் திற",
-        searchOrUrl: "தேடு அல்லது இணைய முகவரி இடு",
+        searchOrUrl: "இணைய முகவரியை உள்ளிடுங்கள்",
         ytPlaceholder: "YouTube தேடு அல்லது வீடியோ இணைப்பை ஒட்டு",
         serverSwitch: "வேறு சேவையகத்தை முயற்சி செய்",
         loading: "ஏற்றுகிறது…",
@@ -140,6 +140,7 @@ export default {
         discardChanges: "மாற்றங்களை விடவா?",
         discardChangesText: "உங்கள் மாற்றங்கள் சேமிக்கப்படவில்லை; அவை நிரந்தரமாகப் போய்விடும்.",
         invalidAddress: "இந்த முகவரி சரியானது அல்ல.",
+        notAddress: "example.com போன்ற முழு இணைய முகவரியை உள்ளிடுங்கள்",
         cannotDownload: "இந்தக் கோப்பை பதிவிறக்க முடியாது.",
         uploadFailed: "சில கோப்புகள் பதிவேற்றப்படவில்லை.",
         uploaded: "{count} கோப்புகள் பதிவேற்றப்பட்டன",
@@ -171,7 +172,7 @@ export default {
 
         /* Browser and YouTube */
         browserNote:
-            "சில தளங்கள் ஃபிரேமில் திறக்காது. அவற்றுக்கு ↗ அழுத்துங்கள்.",
+            "example.com போன்ற முழு முகவரியை உள்ளிடுங்கள். பல தளங்கள் embed ஆக அனுமதிக்காது — அவற்றை உண்மையான tab-இல் திறக்க ↗ அழுத்துங்கள்.",
         playlist: "பிளேலிஸ்ட்",
         watchYoutube: "YouTube பாருங்கள்",
         vatsVerseChannel: "@VatsVerse சேனல்",

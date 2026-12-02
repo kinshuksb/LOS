@@ -143,7 +143,7 @@ export default {
         forward: "Forward",
         go: "Go",
         openExternal: "Open in a real tab",
-        searchOrUrl: "Search or type a web address",
+        searchOrUrl: "Type a web address",
         ytPlaceholder: "Search YouTube or paste a video link",
         serverSwitch: "Try another server",
         loading: "Loading…",
@@ -151,7 +151,8 @@ export default {
         online: "Back online",
         updateReady: "A new version is ready. Reload LinguaOS to update.",
         welcome: "Welcome to LinguaOS",
-        browserNote: "Type a web address or search the web.",
+        browserNote:
+            "Type a full address like example.com. Many sites block embedding — use ↗ to open them in a real tab.",
         playlist: "Playlist",
         watchYoutube: "Watch YouTube",
         vatsVerseChannel: "VatsVerse channel",
@@ -159,6 +160,7 @@ export default {
         openYouTube: "Open YouTube",
         youtubeNote: "Search, paste a link, or open a channel.",
         invalidAddress: "That address doesn't look right",
+        notAddress: "Type a full web address, like example.com",
 
         createdBy: "Created by",
         thanks: "Special thanks",

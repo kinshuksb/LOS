@@ -75,7 +75,7 @@ export default {
         forward: "ముందు",
         go: "వెళ్లు",
         openExternal: "నిజమైన ట్యాబ్‌లో తెరవండి",
-        searchOrUrl: "వెతకండి లేదా వెబ్ చిరునామా టైప్ చేయండి",
+        searchOrUrl: "వెబ్ చిరునామా టైప్ చేయండి",
         ytPlaceholder:
             "YouTube వెతకండి లేదా వీడియో లింక్ పేస్ట్ చేయండి",
         serverSwitch: "మరో సర్వర్ ప్రయత్నించండి",
@@ -142,6 +142,7 @@ export default {
         discardChanges: "మార్పులను వదిలేయాలా?",
         discardChangesText: "మీ మార్పులు సేవ్ కాలేదు మరియు శాశ్వతంగా పోతాయి.",
         invalidAddress: "ఈ చిరునామా సరైనది కాదు.",
+        notAddress: "example.com వంటి పూర్తి వెబ్ చిరునామా టైప్ చేయండి",
         cannotDownload: "ఈ ఫైల్‌ను డౌన్‌లోడ్ చేయలేము.",
         uploadFailed: "కొన్ని ఫైళ్లు అప్‌లోడ్ కాలేదు.",
         uploaded: "{count} ఫైళ్లు అప్‌లోడ్ అయ్యాయి",
@@ -173,7 +174,7 @@ export default {
 
         /* Browser and YouTube */
         browserNote:
-            "కొన్ని సైట్లు ఫ్రేమ్‌లో తెరవబడవు. వాటికి ↗ నొక్కండి.",
+            "example.com వంటి పూర్తి చిరునామా టైప్ చేయండి. చాలా సైట్లు embed కావడానికి అనుమతించవు — వాటిని నిజమైన ట్యాబ్‌లో తెరవడానికి ↗ నొక్కండి.",
         playlist: "ప్లేలిస్ట్",
         watchYoutube: "YouTube చూడండి",
         vatsVerseChannel: "@VatsVerse ఛానెల్",

@@ -72,7 +72,7 @@ export default {
         forward: "সামনে",
         go: "যান",
         openExternal: "আসল ট্যাবে খুলুন",
-        searchOrUrl: "খুঁজুন বা ওয়েব ঠিকানা লিখুন",
+        searchOrUrl: "ওয়েব ঠিকানা লিখুন",
         ytPlaceholder: "YouTube খুঁজুন বা ভিডিও লিংক পেস্ট করুন",
         serverSwitch: "অন্য সার্ভার চেষ্টা করুন",
         loading: "লোড হচ্ছে…",
@@ -138,6 +138,7 @@ export default {
         discardChanges: "পরিবর্তন বাদ দেবেন?",
         discardChangesText: "আপনার পরিবর্তন সংরক্ষণ করা হয়নি এবং হারিয়ে যাবে।",
         invalidAddress: "এই ঠিকানাটি সঠিক নয়।",
+        notAddress: "example.com-এর মতো সম্পূর্ণ ওয়েব ঠিকানা লিখুন",
         cannotDownload: "এই ফাইলটি ডাউনলোড করা যায় না।",
         uploadFailed: "কিছু ফাইল আপলোড হয়নি।",
         uploaded: "{count}টি ফাইল আপলোড হয়েছে",
@@ -169,7 +170,7 @@ export default {
 
         /* Browser and YouTube */
         browserNote:
-            "কিছু সাইট ফ্রেমে খুলতে দেয় না। সেগুলোর জন্য ↗ চাপুন।",
+            "example.com-এর মতো সম্পূর্ণ ঠিকানা লিখুন। অনেক সাইট এমবেড হতে দেয় না — সেগুলো আসল ট্যাবে খুলতে ↗ চাপুন।",
         playlist: "প্লেলিস্ট",
         watchYoutube: "YouTube দেখুন",
         vatsVerseChannel: "@VatsVerse চ্যানেল",

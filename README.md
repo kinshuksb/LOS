@@ -35,7 +35,7 @@ Telugu. Everything you create stays in your own browser.
 | **Paint** | Eight pens, two erasers, a 18-colour palette, live size preview, undo/redo and PNG export. The canvas survives resizing. |
 | **Notes** | Autosaving notes with voice typing, read-aloud and a live transliteration preview. Notes are mirrored to `Documents/Notes.txt`. |
 | **Files** | Folders, text files and images in a virtual file system. Upload by picker or drag-and-drop, rename, delete, download and set any image as wallpaper. |
-| **Browser** | Tabs, back/forward history, URL bar with search fallback and an "open in a real tab" escape hatch. |
+| **Browser** | Tabs, back/forward history, an address bar, quick links to sites that allow embedding, and an "open in a real tab" escape hatch. |
 | **YouTube** | Videos and playlists use YouTube's official no-cookie embed. Search, channels and trending use a public [Invidious](https://invidious.io/) server, with a server switch in the toolbar. |
 | **Deadstop** | A reaction-time game with ranks, roasts and a personal best. Space, Enter, click or tap all work. |
 | **Settings** | Wallpapers, accent colours, six languages, transliteration toggle, storage details, install prompt and a reset. |
@@ -55,9 +55,10 @@ drag between grid cells, in-OS dialogs, toasts and a `file://` warning.
 | தமிழ் (Tamil) | Tamil | ✅ |
 | తెలుగు (Telugu) | Telugu | ✅ |
 
-Switch language from **Settings → Language**. With transliteration enabled
-(the `अ` button in the taskbar, or Settings → Typing), letters typed into any
-text field are converted to the selected script. Notes always use the current
+Switch language from the **language button** in the taskbar (it shows the
+first letter of the current script) or from **Settings → Language**. With
+transliteration enabled in **Settings → Typing**, letters typed into any text
+field are converted to the selected script. Notes always use the current
 language script; URL bars opt out.
 
 Fonts are self-hosted: **Inter** for UI, **Outfit** for display and **Orbitron**
