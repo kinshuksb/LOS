@@ -17,6 +17,7 @@ import { initPwa } from "./core/pwa.js";
 import { WindowManager } from "./core/windows.js";
 import { initDesktop } from "./core/desktop.js";
 import { initTaskbar } from "./core/taskbar.js";
+import { isDialogOpen } from "./core/dialogs.js";
 
 import { createBrowserApp } from "./apps/browser.js";
 import { createYouTubeApp } from "./apps/youtube.js";
@@ -56,6 +57,9 @@ async function hideBoot() {
 
 function bindShortcuts(wm) {
     document.addEventListener("keydown", (event) => {
+        /* A modal owns the keyboard while it is open. */
+        if (isDialogOpen()) return;
+
         /* Alt+Tab cycles through open windows, like a real desktop. */
         if (event.altKey && event.key === "Tab") {
             event.preventDefault();

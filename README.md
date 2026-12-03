@@ -44,6 +44,10 @@ The shell itself includes a draggable and resizable window manager, minimise /
 maximise, taskbar chips, a searchable start menu, a clock, desktop icons you can
 drag between grid cells, in-OS dialogs, toasts and a `file://` warning.
 
+The Browser can only display sites that allow being embedded. Google, Bing,
+DuckDuckGo and GitHub refuse, so its address bar takes full addresses instead of
+search queries; the ↗ button opens anything in a real tab.
+
 ## Languages
 
 | Language | Script | Transliteration |
@@ -127,18 +131,38 @@ sw.js                    service worker
 css/
   tokens.css             design tokens + self-hosted @font-face
   base.css               reset, boot, controls, toasts, dialogs
-  desktop.css            desktop, icons, taskbar, start menu
+  desktop.css            desktop, icons, taskbar, start menu, language menu
   windows.css            window chrome
-  apps/                  per-app styles
+  apps/                  per-app styles + the shared tabbed shell
 js/
   main.js                boot sequence
-  core/                  storage, i18n, transliteration, IME, window manager,
-                         file system, wallpaper, speech, PWA, dialogs
-  apps/                  Paint, Notes, Files, Browser, YouTube, Deadstop, Settings
-  i18n/                  six language packs
+  core/
+    config.js            name, version, URLs, credits
+    store.js             localStorage wrapper + legacy migration
+    i18n.js              language state, t(), DOM translation
+    translit.js          English → Indic transliteration engine
+    ime.js               live typing conversion + preview
+    dom.js               element builder and DOM/file helpers
+    windows.js           window manager
+    taskbar.js           taskbar, start menu, profile, clock, language picker
+    desktop.js           desktop icon grid
+    dialogs.js           in-OS prompt/confirm/alert
+    toast.js             notifications
+    theme.js             accent colours
+    wallpaper.js         wallpapers and uploads
+    fs.js                virtual file system
+    speech.js            read-aloud
+    tabbed.js            shared tab/iframe browser shell
+    pwa.js               install prompt + service worker registration
+  apps/                  Browser, YouTube, Paint, Notes, Files, Deadstop, Settings
+  i18n/                  index.js + en, hi, mr, bn, ta, te
 games/deadstop/          the standalone game document
 tests/                   transliteration tests
-assets/                  logo, art, wallpapers, icons, self-hosted fonts
+assets/
+  fonts/                 Inter, Outfit, Orbitron (self-hosted)
+  img/                   logo, avatar, YouTube art, screenshot
+  img/icons/             favicon + PWA icons
+  img/wallpapers/        four wallpapers
 ```
 
 ## Credits

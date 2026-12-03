@@ -448,9 +448,3 @@ export function approximateSize(node = getRoot()) {
         return 0;
     }
 }
-
-export function resetFs() {
-    root = defaultFs();
-    save();
-    return root;
-}

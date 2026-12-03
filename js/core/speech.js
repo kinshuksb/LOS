@@ -11,10 +11,6 @@ export function speechSupported() {
     return "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 }
 
-export function isSpeaking() {
-    return speechSupported() && window.speechSynthesis.speaking;
-}
-
 export function stopSpeaking() {
     if (!speechSupported()) return;
     try {

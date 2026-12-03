@@ -8,7 +8,7 @@ import { el, clear } from "../core/dom.js";
 import { t } from "../core/i18n.js";
 import { store } from "../core/store.js";
 import { toast } from "../core/toast.js";
-import { promptDialog, confirmDialog } from "../core/dialogs.js";
+import { alertDialog, promptDialog, confirmDialog } from "../core/dialogs.js";
 import { setWallpaperFromSource } from "../core/wallpaper.js";
 
 const ICONS = { folder: "📁", file: "📄", image: "🖼️" };
@@ -584,20 +584,34 @@ export function createFilesApp() {
                 if (!files.length) return;
 
                 let ok = 0;
-                let failed = 0;
+                const reasons = new Set();
 
                 for (const file of files) {
                     try {
                         const result = await fs.importFile(path, file);
-                        if (result.ok) ok++;
-                        else failed++;
+                        if (result.ok) {
+                            ok++;
+                        } else if (result.error === "unsupported") {
+                            reasons.add(t("unsupportedFile"));
+                        } else if (result.error === "too-large") {
+                            reasons.add(t("fileTooLarge"));
+                        } else if (result.error === "quota") {
+                            reasons.add(t("quotaFull"));
+                        } else {
+                            reasons.add(t("uploadFailed"));
+                        }
                     } catch (error) {
-                        failed++;
+                        reasons.add(t("uploadFailed"));
                     }
                 }
 
                 if (ok) toast(t("uploaded", { count: ok }), "ok");
-                if (failed) toast(t("uploadFailed"), "error");
+                if (reasons.size) {
+                    await alertDialog({
+                        title: t("uploadFailed"),
+                        message: [...reasons].join(" ")
+                    });
+                }
 
                 render();
             }

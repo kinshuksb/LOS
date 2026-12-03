@@ -59,7 +59,3 @@ export function applyLanguage(root = document) {
         el.setAttribute("aria-label", t(el.dataset.i18nAria));
     });
 }
-
-export function voiceLocale(code = currentLang) {
-    return langInfo(code).voice;
-}

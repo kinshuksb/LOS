@@ -219,10 +219,6 @@ export function alertDialog({ title = t("notice"), message = "", confirmText = t
     return openDialog({ title, message, confirmText, cancelText: null }).then(() => undefined);
 }
 
-export function closeDialog() {
-    if (active) active.finish(null);
-}
-
 export function isDialogOpen() {
     return Boolean(active);
 }

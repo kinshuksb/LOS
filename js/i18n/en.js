@@ -87,6 +87,7 @@ export default {
         deleteFolderConfirm: "Delete “{name}” and everything inside it?",
         quotaFull: "Storage is full. Delete some files and try again.",
         unsupportedFile: "Only text and image files can be uploaded.",
+        fileTooLarge: "That file is too large to store.",
         deleted: "Deleted",
         cleared: "Cleared",
         invalidName: "That name isn't allowed",

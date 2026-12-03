@@ -55,37 +55,9 @@ export function append(node, children) {
     return node;
 }
 
-export function frag(...children) {
-    const fragment = document.createDocumentFragment();
-    append(fragment, children);
-    return fragment;
-}
-
 export function clear(node) {
     while (node.firstChild) node.removeChild(node.firstChild);
     return node;
-}
-
-export function qs(selector, root = document) {
-    return root.querySelector(selector);
-}
-
-export function qsa(selector, root = document) {
-    return Array.from(root.querySelectorAll(selector));
-}
-
-export function escapeHtml(value) {
-    return String(value).replace(
-        /[&<>"']/g,
-        (char) =>
-            ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            })[char]
-    );
 }
 
 export function clamp(value, min, max) {
@@ -110,16 +82,6 @@ export function formatBytes(bytes) {
     const power = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
     const value = bytes / Math.pow(1024, power);
     return value.toFixed(value >= 10 || power === 0 ? 0 : 1) + " " + units[power];
-}
-
-export function isTextInput(node) {
-    if (!node || !(node instanceof HTMLElement)) return false;
-    if (node.isContentEditable) return true;
-    const tag = node.tagName;
-    if (tag === "TEXTAREA") return true;
-    if (tag !== "INPUT") return false;
-    const type = (node.getAttribute("type") || "text").toLowerCase();
-    return ["text", "search", "email", "url", "tel", "password", "number"].includes(type);
 }
 
 export function downloadBlob(blob, filename) {
@@ -159,24 +121,4 @@ export function loadImage(src) {
         image.onerror = () => reject(new Error("image failed to load"));
         image.src = src;
     });
-}
-
-/** Run `fn` once the element has a non-zero box. */
-export function whenSized(node, fn) {
-    if (node.clientWidth && node.clientHeight) {
-        requestAnimationFrame(fn);
-        return () => {};
-    }
-    const observer = new ResizeObserver(() => {
-        if (node.clientWidth && node.clientHeight) {
-            observer.disconnect();
-            requestAnimationFrame(fn);
-        }
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-}
-
-export function nextFrame() {
-    return new Promise((resolve) => requestAnimationFrame(() => resolve()));
 }

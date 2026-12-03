@@ -56,6 +56,7 @@ export default {
         deleteFolderConfirm: "“{name}” এবং ভেতরের সবকিছু মুছবেন?",
         quotaFull: "স্টোরেজ ভরে গেছে। কিছু ফাইল মুছে আবার চেষ্টা করুন।",
         unsupportedFile: "শুধু টেক্সট ও ইমেজ ফাইল আপলোড করা যায়।",
+        fileTooLarge: "এই ফাইলটি সংরক্ষণের জন্য খুব বড়।",
 
         voiceStart: "কথা বলে লিখুন",
         voiceStop: "থামান",

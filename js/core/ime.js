@@ -173,8 +173,3 @@ function resetAll() {
     activeFields.clear();
     hidePreview();
 }
-
-/* Re-exported so the taskbar and Notes share one implementation. */
-export function flushIme(el) {
-    if (el && buffers.has(el)) commit(el, langFor(el));
-}

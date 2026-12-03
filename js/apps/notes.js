@@ -1,7 +1,7 @@
 /* ==========================================================================
    Notes: autosaved text, voice typing, read-aloud and the transliteration
    engine. Notes always opt in to transliteration with data-ime="force";
-   the rest of the OS uses the taskbar toggle.
+   other fields follow the toggle in Settings → Typing.
    ========================================================================== */
 
 import { el, debounce } from "../core/dom.js";
