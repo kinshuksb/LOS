@@ -6,7 +6,7 @@
    not a same-origin GET is left to the network.
    ========================================================================== */
 
-const VERSION = "2.0.2";
+const VERSION = "2.0.3";
 const CACHE = "linguaos-" + VERSION;
 
 const PRECACHE = [

@@ -284,13 +284,16 @@ export function createPaintApp() {
             }
 
             function fitCanvas() {
-                const rect = stage.getBoundingClientRect();
-                if (rect.width < 20 || rect.height < 20) return;
+                /* clientWidth/Height are layout pixels, unaffected by the
+                   window's open animation transform. */
+                const boxWidth = stage.clientWidth;
+                const boxHeight = stage.clientHeight;
+                if (boxWidth < 20 || boxHeight < 20) return;
 
                 dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-                const width = Math.max(1, Math.round(rect.width * dpr));
-                const height = Math.max(1, Math.round(rect.height * dpr));
+                const width = Math.max(1, Math.round(boxWidth * dpr));
+                const height = Math.max(1, Math.round(boxHeight * dpr));
 
                 if (canvas.width === width && canvas.height === height) return;
 
@@ -308,7 +311,7 @@ export function createPaintApp() {
                 resetCtx();
 
                 if (copy.width > 1 && copy.height > 1) {
-                    ctx.drawImage(copy, 0, 0, rect.width, rect.height);
+                    ctx.drawImage(copy, 0, 0, boxWidth, boxHeight);
                 }
 
                 resetCtx();
